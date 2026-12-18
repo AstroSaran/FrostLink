@@ -3,7 +3,7 @@ const fs=require('node:fs')
 const {join}=require('node:path')
 const {randomUUID}=require('node:crypto')
 const {makeStore}=require('./store')
-const assets={'/':'web/index.html','/app.js':'web/app.js','/style.css':'web/style.css',
+const assets={'/delhi.js':'web/delhi.js','/':'web/index.html','/app.js':'web/app.js','/style.css':'web/style.css',
   '/leaflet.js':'node_modules/leaflet/dist/leaflet.js','/leaflet.css':'node_modules/leaflet/dist/leaflet.css'}
 function serve(db){
   const trials=new Map()
@@ -27,7 +27,7 @@ function serve(db){
         if(Object.hasOwn(assets,p)){
           res.writeHead(200,{'content-type':(p.endsWith('.js')?'text/javascript':p.endsWith('.css')?'text/css':'text/html')+'; charset=utf-8',
             'cache-control':'no-cache','x-content-type-options':'nosniff',
-            'content-security-policy':"default-src 'self'; img-src 'self' data: https://*.basemaps.cartocdn.com; style-src 'self' 'unsafe-inline'; frame-ancestors 'none'; object-src 'none'"})
+            'content-security-policy':"default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; frame-ancestors 'none'; object-src 'none'"})
           return res.end(fs.readFileSync(join(__dirname,assets[p])))
         }
         if(p==='/api/state') return reply(db.snapshot())
