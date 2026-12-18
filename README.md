@@ -1,2 +1,3 @@
 # FrostLink
-Winter shelter dispatch simulation for Delhi with AWS Cedar, multilingual intake and conflict-safe bed allocation. Built for Winter Hacks 2026.
+
+Winter shelter coordination demo. Run npm ci and npm test with Node.js 24.
