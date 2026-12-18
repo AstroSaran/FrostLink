@@ -8,7 +8,8 @@
   "scripts": {
     "start": "node server.js",
     "test": "node --test",
-    "build": "node build.js"
+    "build": "node build.js",
+    "stage": "node cloud/stage.js"
   },
   "dependencies": {
     "@cedar-policy/cedar-wasm": "4.12.0",

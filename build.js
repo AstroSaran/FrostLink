@@ -6,18 +6,18 @@ const license=read('APACHE-2.0.txt')+'\n'+read('node_modules/leaflet/LICENSE')
 const wasm=fs.readFileSync(root+'cedar_wasm_bg.wasm').toString('base64')
 const cedarGlue=read(root+'cedar_wasm.js').replaceAll('export function','function').split('async function __wbg_init(')[0]
 const policy='const policies={staticPolicies:{confirmedSpace:'+JSON.stringify(read('reserve.cedar'))+'}}'
-const common=read('store.js').split('const engine=')[1].split('function makeStore(')[0]
+const common=read('policy.js').split('const engine=')[1].split('module.exports=')[0]
 const data=read('data.js').split('module.exports=')[0]
 const ui=read('web/app.js').replace(/async function api[\s\S]*?(?=function toast)/,'')
  .replace('on the server','in this browser')
- .replace('SQLite checks','IndexedDB checks')
+ .replace("'DynamoDB':'SQLite'","'DynamoDB':'IndexedDB'")
  .replace('separate temporary database','separate temporary test record')
  .replace('this local dispatch service','this device')
  .replace('200 · Reserved','Reserved').replace('409 · Blocked','Blocked')
  .replace('<button class="primary" data-do="test">Try the conflict test</button>','<button class="primary" data-do="test">Try the conflict test</button><br><button class="link" id="newShift">Start a fresh demo shift</button>')
  +
  "\ndocument.addEventListener('click',e=>{if(e.target.id==='newShift')location.search='?shift='+Date.now()})"
-const scripts=[read('web/delhi.js'),
+const scripts=[read('web/delhi.js'),read('web/planner.js'),read('web/intake.js'),
  read('node_modules/leaflet/dist/leaflet.js').split('//# sourceMappingURL')[0],
  `(async()=>{const cedar=await (async()=>{${cedarGlue}
  const raw=Uint8Array.from(atob('${wasm}'),c=>c.charCodeAt(0))
@@ -27,6 +27,7 @@ const scripts=[read('web/delhi.js'),
  ${policy}
  ${data}
  const engine=${common}
+ function seed(${read('shift.js').split('function seed(')[1].split('module.exports=')[0]}
  ${read('browser-store.js')}
  ${ui}
  })().catch(e=>{document.querySelector('#title').textContent=e.message})`

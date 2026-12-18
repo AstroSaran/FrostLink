@@ -3,7 +3,7 @@ const fs=require('node:fs')
 const {join}=require('node:path')
 const {randomUUID}=require('node:crypto')
 const {makeStore}=require('./store')
-const assets={'/delhi.js':'web/delhi.js','/':'web/index.html','/app.js':'web/app.js','/style.css':'web/style.css',
+const assets={'/planner.js':'web/planner.js','/intake.js':'web/intake.js','/delhi.js':'web/delhi.js','/':'web/index.html','/app.js':'web/app.js','/style.css':'web/style.css',
   '/leaflet.js':'node_modules/leaflet/dist/leaflet.js','/leaflet.css':'node_modules/leaflet/dist/leaflet.css'}
 function serve(db){
   const trials=new Map()
@@ -30,6 +30,7 @@ function serve(db){
             'content-security-policy':"default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; frame-ancestors 'none'; object-src 'none'"})
           return res.end(fs.readFileSync(join(__dirname,assets[p])))
         }
+        if(p==='/api/example')return reply(require('./shift').example())
         if(p==='/api/state') return reply(db.snapshot())
         if(p==='/api/matches') return reply(db.rank(Number(q.get('id'))))
       }

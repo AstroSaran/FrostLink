@@ -25,8 +25,25 @@ const age=t=>ago(Math.max(0,Math.floor((state.now-t)/60000)))
 const reqId=r=>'FL-'+String(r.id).padStart(3,'0')
 const needs=r=>[person(r.people),r.family?'Family':'',r.accessible?'Step-free':''].filter(Boolean).join(' · ')
 const tag=s=>`<span class="badge tag ${s.status}">${s.status}</span>`
+const aws=document.documentElement.dataset.host==='aws'
+let sessionKey='',room='desk'
+function connect(){
+ sessionKey=''
+ modal('Open shared dispatch',`<form id="access"><p>Enter the team key and a shift name. Teammates using the same shift see the same simulated reservations.</p>
+ <label>Demo key<input type="password" autocomplete="off" name="key" minlength="24" required></label>
+ <label>Shift name<input name="room" value="desk" pattern="[a-z0-9-]{1,40}" required></label>
+ <button class="primary">Open shift</button></form>`)
+ $('#access').onsubmit=async e=>{
+   e.preventDefault()
+   sessionKey=e.target.elements.key.value
+   room=e.target.elements.room.value
+   try{await refresh();dialog.close()}catch(err){sessionKey='';fail(err)}
+ }
+}
 async function api(path,data){
- const res=await fetch('/api/'+path,data?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)}:{})
+ const headers=aws?{'x-demo-key':sessionKey,'x-demo-room':room}:{}
+ if(data)headers['Content-Type']='application/json'
+ const res=await fetch('/api/'+path,{headers,...(data?{method:'POST',body:JSON.stringify(data)}:{})})
  const json=await res.json()
  if(!res.ok) throw Object.assign(Error(json.error),{status:res.status,detail:json})
  return json
@@ -40,7 +57,7 @@ function modal(title,body){
  dialog.scrollTop=0
 }
 dialog.onclose=()=>{modalRun++;if(recognition)recognition.abort()}
-function fail(e){if(dialog.open)$('#error').textContent=e.message;else toast(e.message)}
+function fail(e){if(e.status===401&&!dialog.open&&aws){connect();return}if(dialog.open)$('#error').textContent=e.message;else toast(e.message)}
 function layout(){
  const current=page()
  for(const k of ['dispatch','shelters','activity']){
@@ -93,6 +110,7 @@ function queue(){
 }
 function render(){
  const {shelters,requests,events,engine}=state
+ if(state.cloud)$('.demo').textContent='AWS demo · '+state.cloud.room
  const pending=requests.filter(r=>r.state==='pending')
  const count=rows=>rows.reduce((n,r)=>n+r.people,0)
  const confirmed=shelters.filter(s=>s.status!=='Unverified').reduce((n,s)=>n+s.free,0)
@@ -121,7 +139,7 @@ function shelter(id){
  <form id="update"><label>Free beds after assignments<input name="free" type="number" min="0" max="${s.capacity-held}" required value="${s.age===null?'':s.free}"></label><div class="notice">Simulate a report from shelter staff. A confirmation is valid for 30 minutes. This does not update government records.</div><button class="primary">Confirm availability</button></form>`)
  $('#update').onsubmit=async e=>{e.preventDefault();try{await api('update',{shelter:id,revision:s.revision,free:Number(e.target.elements.free.value)});dialog.close();await refresh();toast('Demo availability confirmed')}catch(err){fail(err)}}
 }
-async function matches(id,warning=''){
+async function matches(id,warning='',preferred=''){
  const r=state.requests.find(x=>x.id===id)
  if(!r||r.state!=='pending')return toast('This request is already assigned.')
  modal('Find shelter','Checking available beds…')
@@ -129,6 +147,11 @@ async function matches(id,warning=''){
  const rows=await api('matches?id='+id)
  if(modalRun!==current||!dialog.open)return
  const allowed=rows.filter(s=>s.allowed),blocked=rows.filter(s=>!s.allowed)
+ if(preferred){
+  const index=allowed.findIndex(s=>s.id===preferred)
+  if(index<0)warning='Planned shelter no longer available. Review the alternatives.'
+  else{allowed.unshift(allowed.splice(index,1)[0]);warning='First option follows the queue plan. Recheck other assignments after booking.'}
+ }
  const nearest=[...rows].sort((a,b)=>a.distance-b.distance)[0]
  const note=nearest.allowed?'':`<div class="notice">Closest shelter skipped · ${nearest.name} (${nearest.distance} km)<br>${nearest.reasons.join(' · ')} · ${ago(nearest.age)}</div>`
  modal('Shelter matches',`<h3>${state.places[r.place].name}</h3><p>${reqId(r)} · ${needs(r)} · Straight-line distances</p>
@@ -137,7 +160,7 @@ async function matches(id,warning=''){
  <div class="row spread"><b>${s.name}</b><span class="score">${s.score}<small> / 100</small></span></div>
  <div class="subtle">${s.distance} km · ${s.free} free beds · ${ago(s.age)}</div>
  <details><summary>Why this match?</summary><div class="subtle">${state.engine} allowed this request. ${Object.entries(s.points).map(([k,v])=>k+' +'+v).join(' · ')}. Rounded total.</div></details>
- <button class="${i===0?'primary':''}" data-do="reserve" data-id="${s.id}" data-case="${r.id}" data-ver="${r.version}" data-rev="${s.revision}">Reserve ${r.people} bed${r.people===1?'':'s'}${i===0?' · Best match':''}</button></div>`).join('')||'<p>No confirmed matches. Check the shelter directory for reports needing confirmation.</p>'}
+ <button class="${i===0?'primary':''}" data-do="reserve" data-id="${s.id}" data-case="${r.id}" data-ver="${r.version}" data-rev="${s.revision}">Reserve ${r.people} bed${r.people===1?'':'s'}${i===0?(s.id===preferred?' · Queue plan':' · Best match'):''}</button></div>`).join('')||'<p>No confirmed matches. Check the shelter directory for reports needing confirmation.</p>'}
  <details ${allowed.length?'':'open'}><summary>${blocked.length} excluded by Cedar</summary>${blocked.map(s=>`<div class="line"><b>${s.name}</b><div class="subtle">${s.reasons.join(' · ')}</div></div>`).join('')}</details>`)
 }
 function manage(id){
@@ -150,7 +173,8 @@ function intake(){
  <details><summary>Fill from a phrase or voice</summary>
  <label>Sample phrase<textarea rows="2" placeholder="Two people near Red Fort, step-free entry"></textarea></label>
  <div class="row spread"><select id="lang" aria-label="Speech language"><option value="en-IN">English</option><option value="hi-IN">हिन्दी</option><option value="ta-IN">தமிழ்</option></select><button type="button" id="listen">${icon('mic')}Speak</button><button type="button" id="parse">Fill fields</button></div>
- <small id="voiceInfo">Speech may use your browser’s online recognition service. Typed phrases stay on this device. Review the fields before saving.</small>
+ ${state.cloud?.ai?'<p>Optional · Send only a fictional example to Amazon Bedrock for extraction. Check the result.</p><button type="button" id="nova">Suggest with Amazon Nova</button>':''}
+ <small id="voiceInfo">Speech may use your browser’s online recognition service. By default, phrases are processed locally. Review the fields before saving.</small>
  </details>
  <label>Pickup landmark<select name="place" required><option value="">Choose a Delhi landmark</option>${state.places.map((p,i)=>`<option value="${i}">${p.name}</option>`).join('')}</select></label>
  <label>People needing beds<input name="people" type="number" value="1" min="1" max="12" required></label>
@@ -159,18 +183,22 @@ function intake(){
  <label><input type="checkbox" name="accessible"> Step-free entry required</label>
  <button class="primary">Save &amp; find shelter ${icon('arrow')}</button></form>`)
  const f=$('#newCase'),fields=f.elements
- $('#parse').onclick=()=>{
-  const phrase=$('textarea').value.toLowerCase()
-  const landmarks=['old delhi|पुरानी दिल्ली|பழைய டெல்லி','kashm|कश्मीरी गेट|காஷ்மீர்','red fort|लाल किला|செங்கோட்டை','new delhi|नई दिल्ली|புது டெல்லி','chandni|चांदनी|சாந்தினி','delhi gate|दिल्ली गेट|டெல்லி கேட்','yamuna|यमुना|யமுனா','connaught|कनॉट|கனாட்','civil lines|सिविल लाइंस|சிவில் லைன்ஸ்','jama masjid|जामा मस्जिद|ஜாமா மஸ்ஜித்']
-  const at=landmarks.findIndex(x=>new RegExp(x).test(phrase))
-  const words=['\\bone\\b|एक|ஒரு|ஒருவர்','\\btwo\\b|दो|இரண்டு|இருவர்','\\bthree\\b|तीन|மூன்று','\\bfour\\b|चार|நான்கு','\\bfive\\b|पाँच|पांच|ஐந்து']
-  const n=phrase.match(/\d+/)?.[0]||words.findIndex(x=>new RegExp(x).test(phrase))+1
-  fields.place.value=at>=0?at:''
-  fields.people.value=n||''
-  fields.family.checked=/family|परिवार|குடும்ப/.test(phrase)
-  fields.accessible.checked=/wheelchair|step.free|व्हीलचेयर|சக்கர/.test(phrase)
-  fields.urgency.value=/urgent|तुरंत|அவசர/.test(phrase)?'Urgent':'Standard'
-  $('#voiceInfo').textContent='Keyword suggestions only. Check the landmark, group size, priority and access needs.'
+ function fill(suggestion){
+  fields.place.value=suggestion.place
+  fields.people.value=suggestion.people
+  fields.family.checked=suggestion.family
+  fields.accessible.checked=suggestion.accessible
+  fields.urgency.value=suggestion.urgent?'Urgent':'Standard'
+  $('#voiceInfo').textContent=suggestion.review?'Ambiguous wording. Check all fields manually.':'Suggestions only. Verify all fields before saving.'
+ }
+ $('#parse').onclick=()=>fill(parseIntake($('textarea').value))
+ if($('#nova'))$('#nova').onclick=async e=>{
+   const button=e.currentTarget;button.disabled=true
+   const current=modalRun
+   try{
+    const suggestion=await api('extract',{phrase:$('textarea').value})
+    if(current===modalRun)fill(suggestion)
+   }catch(err){if(current===modalRun)fail(err)}finally{button.disabled=false}
  }
  const Speech=window.SpeechRecognition||window.webkitSpeechRecognition
  if(!Speech){$('#listen').hidden=true;$('#voiceInfo').textContent='Speech unavailable here. Type a sample phrase and check the suggested fields.'}
@@ -196,8 +224,8 @@ function about(){
  <h3>Where the data comes from</h3><p>Names, capacity and historical counts are a sample from the <a href="https://www.delhishelterboard.in/occupancy-report/" target="_blank" rel="noopener">Delhi shelter board report</a> for 17 December 2026. The offline map is schematic. Pins and roads are approximate, and cannot be used for navigation. Facilities, current availability and requests are simulated. Distances are straight lines.</p>
  <h3>How matching works</h3><p>${state.engine} evaluates the open request, bed count, facilities and report age on the server. Missing reports and reports 30 minutes old or older require a new confirmation under Shelters.</p>
  <p>Eligible matches earn up to 30 points for capacity, 25 for freshness, 25 for proximity and 20 for meeting requirements. These are demo weights.</p>
- <p>SQLite checks the current inventory and commits each reservation in one transaction. The conflict test runs in a separate temporary database.</p>
- <button class="primary" data-do="test">Try the conflict test</button>`)
+ <p>${state.cloud?'DynamoDB':'SQLite'} checks the current inventory and commits each reservation with a conditional write. The conflict test runs in isolated temporary storage.</p>
+ <button class="primary" data-do="test">Try the conflict test</button>${state.cloud?'<br><button data-do="connect" class="link">Switch shift or lock this session</button>':''}`)
 }
 function trial(){
  modal('One bed, two volunteers',`<p>Both volunteers see the last bed at Yamuna Bazar. Send their requests together to test whether the same bed can be assigned twice.</p>
@@ -216,11 +244,16 @@ async function race(btn){
 document.addEventListener('click',async e=>{
  const b=e.target.closest('button[data-do]')
  if(!b||b.disabled)return
+ if(aws&&!sessionKey&&b.dataset.do!=='close')return connect()
  const {do:action,id,ver,rev}=b.dataset
  b.disabled=true
  try{
   switch(action){
+   case 'plan':await showPlan(false);break
+   case 'example':await showPlan(true);break
+   case 'planned':await matches(+id,'',b.dataset.site);break
    case 'about':about();break
+   case 'connect':connect();break
    case 'fit':fit();break
    case 'tab':tab=id;queue();$('#requests').scrollTop=0;break
    case 'refresh':await refresh();toast('Dispatch data refreshed');break
@@ -250,6 +283,31 @@ document.addEventListener('click',async e=>{
   }
  }catch(err){fail(err)}finally{b.disabled=false}
 })
-layout();refresh().catch(fail)
-setInterval(()=>{if(!document.hidden&&!dialog.open)refresh().catch(fail)},15000)
-document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!dialog.open)refresh().catch(fail)})
+layout();if(aws)connect();else refresh().catch(fail)
+setInterval(()=>{if(!document.hidden&&!dialog.open&&(!aws||sessionKey))refresh().catch(fail)},15000)
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!dialog.open&&(!aws||sessionKey))refresh().catch(fail)})
+
+async function showPlan(isExample){
+ modal(isExample?'Why plan together?':'Queue planner','Checking all groups with Cedar…')
+ const current=modalRun
+ const pending=state.requests.filter(x=>x.state==='pending').sort((a,b)=>(b.urgency==='Urgent')-(a.urgency==='Urgent')||a.created-b.created)
+ const inputs=isExample?await api('example'):await Promise.all(pending.slice(0,6).map(async request=>({request,matches:await api('matches?id='+request.id)})))
+ if(!dialog.open||current!==modalRun)return
+ const {best,baseline,limited}=planQueue(inputs)
+ const total=inputs.reduce((n,x)=>n+x.request.people,0)
+ const tile=(name,solution)=>`<section>${name}<strong>${solution.people} / ${total}</strong><div class="scale"><b style="width:${100*solution.people/Math.max(total,1)}%"></b></div></section>`
+ const explanation=isExample?'Four beds remain. A single traveller arrives first. A family of three needs the only family room. Both requests have standard priority.':'Up to six pending groups, urgent first and then oldest first. Each group stays together.'
+ modal(isExample?'Keep a family together':'Queue planner',`
+ <p>${explanation}</p>
+ ${inputs.length?`<h3>People with a suitable place</h3>
+ <div class="compare">${tile('Nearest first',baseline)}${tile('Queue plan',best)}</div>
+ ${inputs.map(({request:r},i)=>{
+ const pick=best.picks[i],before=baseline.picks[i]
+ return `<div class="planrow"><div class="row spread"><b>${isExample?(i?'Family of three':'Single traveller'):reqId(r)+' · '+state.places[r.place].name}</b><small>${needs(r)}</small></div>
+ <div class="row spread"><span>${pick?.name||'No place available'}</span>${pick&&!isExample?`<button class="link" data-do="planned" data-id="${r.id}" data-site="${pick.id}">Review ${icon('arrow')}</button>`:''}</div>
+ ${before?.id!==pick?.id?`<small>Nearest first · ${before?.name||'Unassigned'}</small>`:''}</div>`
+ }).join('')}
+ <div class="notice review">${isExample?'Moving one person to Kashmere Gate frees all three family beds at Dangal Maidan. This isolated example uses the actual Cedar rules and simulated stock.':'Suggestions only. Each booking checks inventory again. Replan after a reservation.'} ${limited?'Search limit reached. Showing the best plan found so far.':''}</div>`:'<p>There are no pending groups.</p>'}
+ <details><summary>How the planner works</summary><p>Cedar filters unsuitable options. The planner compares feasible combinations, prioritizing urgent people, total people, groups and then match scores. It checks up to 50,000 search nodes.</p></details>
+ <button class="primary" data-do="${isExample?'plan':'example'}">${isExample?'Back to current queue':'Try the four-bed example'}</button>`)
+}

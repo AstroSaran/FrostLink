@@ -1,0 +1,81 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Transform: AWS::Serverless-2016-10-31
+Description: FrostLink private training data behind an authenticated demo API
+Parameters:
+  DemoKeyHash:
+    Type: String
+    NoEcho: true
+    AllowedPattern: '[a-f0-9]{64}'
+    Description: SHA-256 digest of a high entropy demo passphrase (never enter the passphrase here)
+  EnableBedrock:
+    Type: String
+    Default: 'false'
+    AllowedValues: ['true','false']
+Conditions:
+  AiOn: !Equals [!Ref EnableBedrock, 'true']
+Resources:
+  DispatchTable:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      BillingMode: PAY_PER_REQUEST
+      AttributeDefinitions:
+        - AttributeName: pk
+          AttributeType: S
+      KeySchema:
+        - AttributeName: pk
+          KeyType: HASH
+      TimeToLiveSpecification:
+        AttributeName: expires
+        Enabled: true
+  Gateway:
+    Type: AWS::Serverless::HttpApi
+    Properties:
+      StageName: '$default'
+      DefaultRouteSettings:
+        ThrottlingBurstLimit: 20
+        ThrottlingRateLimit: 5
+  Dispatch:
+    Type: AWS::Serverless::Function
+    Properties:
+      Runtime: nodejs24.x
+      CodeUri: .stage/
+      Handler: cloud/handler.handler
+      Timeout: 20
+      MemorySize: 512
+      Environment:
+        Variables:
+          TABLE_NAME: !Ref DispatchTable
+          DEMO_KEY_HASH: !Ref DemoKeyHash
+          AI_ENABLED: !Ref EnableBedrock
+      Policies:
+        - Statement:
+            - Effect: Allow
+              Action: ['dynamodb:GetItem','dynamodb:PutItem']
+              Resource: !GetAtt DispatchTable.Arn
+            - !If
+              - AiOn
+              - Effect: Allow
+                Action: bedrock:InvokeModel
+                Resource: !Sub 'arn:${AWS::Partition}:bedrock:${AWS::Region}::foundation-model/amazon.nova-lite-v1:0'
+              - !Ref AWS::NoValue
+      Events:
+        Root:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref Gateway
+            Path: /
+            Method: GET
+        App:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref Gateway
+            Path: /{proxy+}
+            Method: ANY
+  Logs:
+    Type: AWS::Logs::LogGroup
+    Properties:
+      LogGroupName: !Sub '/aws/lambda/${Dispatch}'
+      RetentionInDays: 3
+Outputs:
+  DemoUrl:
+    Value: !Sub 'https://${Gateway}.execute-api.${AWS::Region}.${AWS::URLSuffix}/'

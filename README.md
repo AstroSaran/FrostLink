@@ -6,6 +6,16 @@ A dispatcher near Old Delhi Railway Station needs two places for a family. The c
 
 This is a training prototype. Do not use it to find emergency accommodation, dispatch rescue teams or record personal information. The ten locations are approximate. The map is illustrative and cannot be used for navigation. All requests and present-day inventory are simulated.
 
+## Start here
+
+From a source checkout with Node.js 24, run `npm ci`, then `npm run build` and open **FrostLink.html**. Or run `npm start` for the local API. See [demo steps](DEMO.md) and the [AWS launch guide](CLOUD.md). No AWS account is required for the local version.
+
+### Why plan the queue?
+
+Open **Plan queue → Try the four-bed example**. A single traveller can use either shelter. A family of three can only fit at Dangal Maidan. A nearest-first assignment in this fixture places one person. With the single traveller at Kashmere Gate, all four fit. This is a reproducible counterexample using simulated inventory, not a measured real-world improvement.
+
+The planner uses Cedar-eligible options for up to six urgent-first, oldest-first groups. It searches up to 50,000 nodes, prioritizing urgent people placed, total people placed, groups placed and total match score in that order. It starts with a feasible nearest-first plan. If it hits the limit it says so. No group is split. Staff review each suggestion and the application rechecks the latest inventory at reservation time.
+
 ## Try the demo
 
 Open **FrostLink.html** in Microsoft Edge or Chrome in a normal browser window. The release includes the standalone file. It bundles the Cedar WebAssembly engine, Leaflet, data and map. You do not need an AWS account, server or internet connection for dispatch. Browser storage and WebAssembly must be enabled. Each browser profile keeps its own data. To begin another exercise, click **Demo mode → Start a fresh demo shift**. Existing shifts stay in that browser. If confirmations expire, start a fresh shift or use **Shelters → Details** to simulate a new report.
@@ -21,7 +31,7 @@ Open **FrostLink.html** in Microsoft Edge or Chrome in a normal browser window. 
 | लाल किला के पास तीन लोग परिवार | Red Fort, 3, family |
 | செங்கோட்டை அருகில் இரண்டு பேர் குடும்பம் | Red Fort, 2, family |
 
-Optional speech input uses browser speech recognition when supported. It may send audio to the browser vendor. Use fictional examples only. The app stores structured fields, no audio or phrase text. No Amazon Transcribe or Bedrock deployment is claimed.
+Optional speech input uses browser speech recognition when supported. It may send audio to the browser vendor. Use fictional examples only. The app stores structured fields, no audio or phrase text. The optional AWS configuration offers a separate, explicit Amazon Nova suggestion button when enabled. No cloud deployment is claimed.
 
 ## Run from source
 
@@ -51,4 +61,4 @@ The Node API in server.js uses the store.js transaction layer. Each reservation 
 - [Leaflet](https://leafletjs.com/), BSD 2-Clause. Its license is embedded in the portable build and in the installed package. The schematic is drawn locally in web/delhi.js.
 - AI coding assistance used during development includes ChatGPT and OpenAI Codex for scaffolding, implementation, tests and documentation. The team should review the code and disclose all additional tools used before submission.
 
-The source archive omits Git metadata, local databases and installed packages. Use the original local Git repository to preserve event history when publishing.
+The source archive omits Git metadata, local databases and installed packages. The public project is hosted at [AstroSaran/FrostLink](https://github.com/AstroSaran/FrostLink).

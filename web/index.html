@@ -4,7 +4,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>FrostLink • Winter shelter dispatch</title>
 <link rel="icon" href="data:,"><link rel="stylesheet" href="/leaflet.css"><link rel="stylesheet" href="/style.css">
-<script src="/leaflet.js" defer></script><script src="/delhi.js" defer></script><script src="/app.js" defer></script>
+<script src="/leaflet.js" defer></script><script src="/delhi.js" defer></script><script src="/planner.js" defer></script><script src="/intake.js" defer></script><script src="/app.js" defer></script>
 </head>
 <body>
 <header><div class="shell bar">
@@ -24,7 +24,7 @@
 <div class="legend row"><span><b></b>Available</span><span><b></b>Limited</span><span><b></b>Full</span><span><b></b>Unverified</span><span><b></b>Request</span></div>
 </div>
 <div class="panel queue">
-<div class="row spread section-title"><h2>Request queue</h2><button class="square" title="Refresh data" aria-label="Refresh data" data-do="refresh"><i data-i="refresh"></i></button></div>
+<div class="row spread section-title"><h2>Request queue</h2><div class="row"><button data-do="plan" class="plan-button"><i data-i="activity"></i>Plan queue</button><button class="square" title="Refresh data" aria-label="Refresh data" data-do="refresh"><i data-i="refresh"></i></button></div></div>
 <div class="tabs" id="tabs"></div><div id="requests"></div>
 </div>
 </section>

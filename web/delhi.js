@@ -31,5 +31,5 @@ function drawDelhi(map){
  map.setMaxBounds(bounds)
  map.setMinZoom(12.5)
  map.setMaxZoom(16)
- map.setView([28.655,77.231],13.5)
+ map.setView([28.6564,77.231],13.5)
 }
