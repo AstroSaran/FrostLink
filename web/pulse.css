@@ -1,0 +1,271 @@
+/* The date rail controls the same report slice as the projected map. */
+#front{
+ --ice:#83f5dd;--faint:#b8cbd8;--soft:#ffffff26;--inkglass:#051727b0;
+ display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(432px,1fr) auto auto;
+ min-height:100dvh;max-width:none;gap:0;padding:0 clamp(26px,5vw,122px);
+ background:linear-gradient(90deg,#010e1dd9,#03132895 35%,#00122540 61%,#00122586),linear-gradient(180deg,#000d1ca3,transparent 30%,#0013223b 60%,#020f20eb 96%);
+}
+#front .frontNav{min-height:clamp(69px,9.4vh,104px);position:relative;z-index:2;justify-content:space-between;gap:24px;border-color:#e5faff26}
+#front .frontNav #frontBrand{margin:0;letter-spacing:-.055em}
+#front .frontLinks{position:absolute;left:50%;transform:translateX(-50%);gap:clamp(23px,2.45vw,45px);font-size:14px;color:#d4e5f3}
+.navEnd,.groundBar,.groundBar label,#groundFoot,.mapCode,.filmRow,#slotToggle,.replay,.timePanel,#track,.edition,#frontTotals{display:flex;align-items:center}
+.navEnd{gap:18px}
+#front #frontFind{width:34px;height:38px}
+#front #frontFind svg{width:21px;height:21px}
+#front .deskEntry{background:#e9ffff0c;min-height:40px;border:1px solid #c6eeff6b;border-radius:30px;padding:10px 19px}
+#front .vista{display:grid;grid-template-columns:minmax(0,40fr) minmax(0,60fr);align-items:center;position:relative;gap:1.4vw;padding:clamp(14px,2.5vh,33px) 0;min-width:0}
+#front .intro{margin:0;position:relative;z-index:1;min-width:0;width:100%;padding:0;transition:transform .43s}
+.edition{color:#9bf8e8;font-size:clamp(10px,.8vw,16px);letter-spacing:.21em;font-weight:650;text-transform:uppercase;gap:13px}
+.edition span{display:block;width:32px;height:1px;background:currentColor;box-shadow:0 1px 8px #76f3ea}
+#front .intro h1{font:620 clamp(65px,min(7.8vw,13vh),154px)/.96 'Segoe UI Variable Display','Segoe UI',sans-serif;letter-spacing:-.068em;margin:clamp(14px,2.25vh,30px) 0 0 -.046em;white-space:nowrap}
+#front .intro h1 em{display:inline-block;font:italic 400 .972em/1.09 Georgia,'Times New Roman',serif;letter-spacing:-.064em;color:#b3fae9;margin-left:.022em}
+#reportLine{margin:clamp(17px,3.55vh,46px) 0 clamp(18px,3.65vh,42px)}
+#frontTotals>span{display:grid;gap:4px;min-width:0;padding-right:clamp(22px,2.1vw,42px)}
+#frontTotals>span+span{padding-left:clamp(22px,2vw,41px);border-left:1px solid #bae2ee45;padding-right:0}
+#frontTotals b{font:570 clamp(27px,min(2.75vw,5vh),58px)/1.12 'Segoe UI Variable Display','Segoe UI',sans-serif;letter-spacing:-.045em;color:white;font-variant-numeric:tabular-nums;white-space:nowrap}
+#frontTotals b i,#frontSites{color:#bdd3df;font-weight:400;font-size:.72em}
+#frontTotals b i{margin:0 .18em}
+#frontTotals small{font:400 clamp(12px,1vw,17px)/1.35 'Segoe UI Variable Text','Segoe UI',sans-serif;color:#d0e3eb;letter-spacing:.015em}
+#front #compareLine{margin-top:clamp(11px,2vh,25px);font-size:clamp(12px,.95vw,17px);color:#a8f2e3;gap:5px;white-space:normal;text-align:left;min-height:25px}
+#front #compareLine .icon{width:15px;height:15px}
+#front #compareLine:hover{color:#fff;text-decoration:underline}
+#front .heroActions{gap:12px}
+#front #exploreMap,#front #checkList{border-radius:30px;min-height:clamp(45px,6.2vh,64px);padding:12px clamp(17px,1.6vw,34px);gap:10px;font-weight:600;font-size:clamp(14px,1.03vw,18px)}
+#front #exploreMap{background:var(--ice);box-shadow:0 6px 28px #31bba21f}
+#front #checkList{border:1px solid #b4dbe873;background:#00182c48;backdrop-filter:blur(10px)}
+#front #checkList:hover,#front .groundBar label:hover,#front .terrainTools button:hover{background:#c6f5ff29;border-color:#fff}
+#front #exploreMap:hover{background:#b9fff3}
+#modelArea{height:100%;min-width:0;display:grid;grid-template-rows:auto minmax(340px,1fr) auto;position:relative;isolation:isolate;max-height:1000px}
+#modelArea:before{content:"";position:absolute;z-index:-1;inset:-5% -4%;background:radial-gradient(ellipse 65% 59% at 50% 55%,#052343cb,#01213bb5 45%,transparent 82%);pointer-events:none}
+#front .groundBar{justify-content:center;gap:10px;z-index:1}
+#front .groundBar label{position:relative;flex-flow:row;flex-wrap:nowrap;font-size:13px;letter-spacing:0;color:#e9f8ff;background:#091e32a1;backdrop-filter:blur(16px);padding:0;gap:0;margin:0;display:flex;border:1px solid #c1dfef38;border-radius:9px;min-width:0}
+#front .groundBar .icon{position:absolute;width:15px;height:15px;left:12px;color:#88f0dd;pointer-events:none}
+#front .groundBar select{appearance:none;color:inherit;font-weight:540;background:transparent;min-height:36px;border:0;max-width:100%;padding:6px 30px 6px 34px;field-sizing:content}
+#front .groundBar label:after{content:'';position:absolute;right:12px;top:calc(50% - 4px);width:6px;height:6px;transform:rotate(45deg);border-right:1.4px solid;border-bottom:1.4px solid;pointer-events:none}
+#front .groundBar option{color:#102741;background:white}
+#relief{position:relative;min-height:0;isolation:isolate}
+#land,#lights{position:absolute;inset:0;width:100%;height:100%;outline-offset:-4px}
+#lights{cursor:grab;touch-action:none}
+#lights:active{cursor:grabbing}
+#front .flag,#mapTip{position:absolute;font-size:12px;line-height:1.35;background:#071d31e8;border:1px solid #83dfe66b;box-shadow:0 8px 18px #05193560;backdrop-filter:blur(12px);border-radius:8px;padding:8px 12px;gap:4px}
+#front .flag b{color:#82f8e6;font-weight:650}
+#front .flag:hover,#front .flag[aria-pressed=true]{border-color:#a1ffed;background:#105057}
+#mapTip{background:#021628;pointer-events:none;border-color:#84f6df;color:#fff;max-width:min(245px,95%);z-index:4}
+#front .terrainTools{position:absolute;right:0;bottom:10px;display:grid;gap:4px}
+#front .terrainTools button,#front #frontMotion{width:34px;height:34px;border-radius:50%;background:#07192b7a;border:1px solid #d7f6ff4a}
+#front .terrainTools svg,#front #frontMotion svg{height:16px;width:16px}
+#front #groundFoot{justify-content:center;gap:clamp(12px,2.4vw,44px);min-height:27px;font-size:clamp(11px,.85vw,16px);color:#d0dfe9}
+#front .mapCode{gap:clamp(10px,1.4vw,28px)}
+#front #groundFoot button{gap:7px;font-weight:450;min-height:26px}
+#front .mapCode i{background:var(--led);width:7px;height:7px;border-radius:50%;box-shadow:0 0 7px var(--led)}
+#front .mapCode button{--led:#67f7dd}
+#front .mapCode [data-layer=missing]{--led:#ffb559}
+#front .mapCode [data-layer=full]{--led:#ff81a0}
+#front .mapCode [aria-pressed=true]{color:#fff}
+#front #reliefHelp .icon{width:15px;height:15px}
+#front #groundFoot button:hover,#front .filmRow button:hover,#front #frontFind:hover{color:var(--ice)}
+#front .timePanel{border-radius:20px;background:linear-gradient(110deg,#142b3fd9,#0a2137bb);box-shadow:inset 0 1px #deffff0b,0 10px 38px #01132633;backdrop-filter:blur(15px);border:1px solid #c0e5ff38;gap:clamp(14px,2.2vw,40px);padding:clamp(13px,2vh,26px) clamp(18px,2vw,46px);min-width:0}
+.replay{gap:16px}
+#front #flowPlay{border-radius:50%;height:44px;width:44px;background:#9dfde80f;color:var(--ice);border:1px solid #89f2e5ad}
+#front #flowPlay:hover{background:#e8fffa24;transform:scale(1.06)}
+#front #flowPlay svg,#front #frontTour .icon{width:16px;height:16px;fill:currentColor}
+.replay>div{display:grid;gap:3px}
+.replay strong{font-size:clamp(15px,1.22vw,23px);font-weight:550;letter-spacing:-.025em;white-space:nowrap}
+#frontDate{font-size:10px;letter-spacing:.135em;font-weight:600;color:#9ab9ce;text-transform:uppercase}
+#track{flex:1;display:grid;grid-template-columns:repeat(7,1fr);min-width:0;gap:3px;padding:0 clamp(12px,2.25vw,40px);border-inline:1px solid #cdedff27}
+#front #track button{display:grid;grid-template-rows:1fr auto;grid-template-columns:auto 1fr;align-items:end;padding:6px clamp(4px,1vw,24px);column-gap:clamp(5px,.82vw,20px);row-gap:2px;border-radius:10px;transition:background .25s;justify-items:start;justify-content:flex-start}
+#track button span{font-size:clamp(11px,.81vw,16px);color:#b7ccdb;font-weight:450;white-space:nowrap}
+#track b{font-size:clamp(13px,1.02vw,18px);font-weight:560;color:#f3faff}
+#track button i{grid-area:1/1/3/2;width:6px;height:90%;margin-bottom:2px;background:#b3e7ff1a;display:flex;align-items:flex-end;border-radius:4px;overflow:hidden}
+#track button i:after{content:'';height:var(--rise);flex:1;background:#83adbfa6;transition:height .62s,background .25s;border-radius:3px}
+#front #track button[aria-pressed=true],#front #track button:hover{background:#8cfceb1a}
+#track button[aria-pressed=true] :is(b,span){color:#88fde4}
+#track button[aria-pressed=true] i:after{background:#83f5dd}
+#front #slotToggle{gap:1px;border-radius:30px;background:#0514299e;padding:4px}
+#front #slotToggle button{padding:8px 14px;border-radius:40px;gap:7px;font-size:13px;color:#c9dfeb}
+#front #slotToggle button[aria-pressed=true]{color:#031e28;background:#9df2e1;font-weight:600}
+#slotToggle .icon{width:16px;height:16px}
+#front .filmRow{min-height:clamp(58px,8vh,92px);justify-content:flex-end;gap:23px;color:#b8cedc;font-size:12px}
+#front #sourceHint{margin-right:auto}
+#front .filmRow #frontTour,#front .filmRow #cinema{min-height:36px;backdrop-filter:none;border:0;background:none;padding:0;border-radius:5px;font-size:13px;gap:7px}
+#front .filmRow svg{width:16px;height:16px}
+#front .filmRow #frontTour .icon{height:13px;width:13px}
+#front.cinema #modelArea{display:none}
+#front.cinema .vista{grid-template-columns:1fr}
+#front.cinema{background:linear-gradient(90deg,#010f21ce,transparent 70%),linear-gradient(0deg,#001022bd,transparent 56%,#00122550)}
+#front :is(button,a):focus-visible,#front select:focus-visible,#lights:focus-visible{outline:2px solid #b8fff2}
+.portal #deskCalls{background:none;color:#daedf6;margin:4px 0;padding:9px 10px;gap:10px;font-size:12px;border:0;box-shadow:none}
+.portal #deskCalls:hover{background:#ffffff1a}
+.portal #deskCalls .icon{width:17px;height:17px}
+.portal .demo:after{content:"⌄"}
+/* Review details stay readable in the light dialog on either video frame. */
+dialog:has(.dial),dialog:has(.brief){width:min(94vw,690px);max-width:none}
+.briefMeta{color:#166363;font-size:13px;font-weight:600;margin:0 0 16px}
+.compareRead{display:flex;justify-content:space-between;align-items:center;padding:18px;border-radius:14px;background:#082338;color:#b8d9eb;margin:5px 0 20px;font-size:13px}
+.compareRead b{display:block;color:white;font-size:clamp(20px,4vw,30px);font-weight:550}
+.compareRead>div:last-child b{color:#a2ffed}
+.changePart{display:grid;grid-template-columns:1fr auto;gap:7px;margin:14px 0}
+.changePart>div{grid-column:1/-1;background:#e9f0f6;border-radius:4px;height:8px;position:relative}
+.changePart i{position:absolute;height:100%;border-radius:5px;background:#087469}
+.changePart i[style*="right"]{background:#c86942}
+.changePart div:after{content:'';width:1px;position:absolute;top:-3px;bottom:-3px;left:50%;background:#526776}
+.brief p,.dial .explain p{line-height:1.6;color:#485d71;margin:18px 0}
+.callScope{display:grid;grid-template-columns:1fr 1.24fr .65fr;gap:12px}
+.callScope label{display:grid;min-width:0;font-size:12px;gap:5px}
+.callScope select{width:100%;min-width:0;font-size:14px;padding:9px;color:#112b3a}
+.callOptions,.callFoot,.callEntry{display:flex;align-items:center;gap:13px}
+.callOptions{margin:12px 0;flex-wrap:wrap;gap:6px 16px}
+.callOptions label{display:flex;align-items:center;gap:6px;margin:0;font-size:13px;font-weight:450}
+.callOptions input[type=checkbox]{width:16px;height:16px;margin:0;accent-color:#087469}
+.callHeading{color:#445c74;margin-bottom:8px;font-size:13px}
+#callResults{max-height:min(42dvh,465px);overflow:auto;border-block:1px solid #d3e0e8;overscroll-behavior:contain}
+.callEntry{padding:9px 3px;border-bottom:1px solid #e1ebf3;gap:10px}
+.callEntry:last-child{border-bottom:0}
+.dialSite{display:grid;justify-content:start;justify-items:start;gap:2px;padding:4px;text-align:left;flex:1;min-width:0;border:0;box-shadow:none;white-space:normal}
+.dialSite span,.dialSite small{font-size:12px;font-weight:450;color:#496375}
+.dialSite strong{color:#0b495c;font-weight:650;overflow-wrap:anywhere;max-width:100%}
+.keepCode{padding:8px;border-radius:50%}
+.keepCode[aria-pressed=true]{background:#d5f9ed;color:#075e53;border-color:#8ad1bf}
+.verifySite,.callFoot button{font-size:13px;padding:9px 11px}
+.callFoot{margin:14px 0;justify-content:space-between}
+.dialog .dial summary,.dial summary{font-weight:550;cursor:pointer}
+#returnList{margin-bottom:11px}
+@media(prefers-reduced-motion:no-preference){
+ #modelArea{animation:lift .9s ease-out both}
+ .timePanel{animation:riseIn .7s .24s backwards}
+ .flag{animation:riseIn .5s .12s backwards}
+ dialog:has(.dial)[open],dialog:has(.brief)[open]{animation:lift .33s cubic-bezier(.18,.81,.31,1)}
+ @keyframes lift{from{opacity:0;transform:translateY(12px) scale(.975)}}
+}
+@media(max-width:1240px){
+ .portal .bar #deskCalls{align-self:center;padding:7px;min-width:31px}
+ .portal #deskCalls span{display:none}
+ #front .vista{grid-template-columns:minmax(0,42fr) minmax(0,58fr)}
+ #front #track button{padding:6px 7px}
+ #track{padding:0 1.4vw}
+}
+@media(max-width:1080px){
+ #front{padding-inline:3.8vw}
+ #front .timePanel{gap:13px;padding:13px}
+ #front .intro h1{font-size:min(8.2vw,13vh)}
+ #front .frontLinks{gap:17px}
+ #front .heroActions{gap:9px}
+ #front #checkList,#front #exploreMap{font-size:13px;gap:8px;padding:11px 15px}
+ #front .filmRow{gap:16px}
+ #front #slotToggle button{padding:8px 11px}
+ #front .replay{gap:10px}
+ #front .replay strong{font-size:14px}
+ #front #flowPlay{width:37px;height:37px}
+ #front #mapInstructions{display:none}
+ #front .flag{font-size:11px;padding:6px 9px}
+}
+@media(max-width:940px){
+ #front .frontLinks{display:none}
+ #front .timePanel{display:grid;grid-template-columns:1fr auto;gap:12px 0;padding:12px 16px}
+ #front #track{grid-area:2/1/3/3;border:0;padding:0}
+ #front #track button{justify-content:center;grid-template-columns:auto auto;column-gap:10px}
+ .replay>div{align-items:baseline;grid-template-columns:auto auto;gap:10px}
+ #front .filmRow{font-size:11px}
+ #front #sourceHint{max-width:47%}
+ #front #frontTotals>span{padding-right:14px}
+ #front #frontTotals>span+span{padding-right:0;padding-left:14px}
+ #front .edition{font-size:10px;gap:8px;letter-spacing:.14em}
+ .edition span{width:20px}
+ #front #checkList,#front #exploreMap{gap:6px;padding:9px 12px;font-size:12px}
+ #front #checkList svg,#front #exploreMap svg{width:15px;height:15px}
+ #front .groundBar select{font-size:12px}
+ .portal .bar #deskCalls{margin:0}
+}
+@media(max-width:745px){
+ #front:not(.cinema){background:linear-gradient(180deg,#021325c7,#061628a8 28%,#00112bd9 74%,#05152aea)}
+ #front{display:flex;gap:0;justify-content:flex-start;padding-inline:5.2vw}
+ #front .frontNav{min-height:67px;gap:5px}
+ #front .deskEntry{font-size:12px;min-height:36px;padding:8px 14px;gap:7px}
+ #front .navEnd{gap:7px}
+ #front .frontNav #frontBrand{font-size:22px}
+ #front #frontFind{width:30px}
+ #front #frontFind .icon{width:18px;height:18px}
+ #front .vista{display:flex;flex-direction:column;align-items:stretch;flex:auto;gap:21px;padding:21px 0 13px}
+ #front .intro{display:grid;grid-template-columns:1fr;justify-items:center;text-align:center;text-shadow:0 1px 5px #031629}
+ #front .intro h1{font-size:clamp(36px,9vw,61px);letter-spacing:-.06em;margin:9px 0 0}
+ #front .intro h1 br{display:none}
+ #front .intro h1 em{margin-left:.19em}
+ #front .edition{letter-spacing:.17em}
+ #front .edition span{display:none}
+ #frontTotals{justify-content:center}
+ #front #frontTotals>span{padding-right:21px}
+ #front #frontTotals>span+span{padding-left:21px}
+ #reportLine{margin:14px 0 11px}
+ #frontTotals b{font-size:25px}
+ #frontTotals small{font-size:11px}
+ #front #compareLine{margin-top:5px}
+ #front #exploreMap,#front #checkList{padding:9px 17px;min-height:40px;font-size:13px}
+ #front .heroActions{justify-content:center}
+ #modelArea{height:auto;flex:1;grid-template-rows:auto minmax(clamp(248px,64vw,420px),1fr) auto}
+ #front .groundBar select{min-height:32px;font-size:12px}
+ #front .groundBar{gap:8px}
+ #front .flag{font-size:10px;padding:5px 7px}
+ #front .terrainTools button{width:29px;height:29px}
+ #front #groundFoot{gap:10px;font-size:11px}
+ #front #groundFoot button{gap:5px}
+ #front #groundFoot i{width:6px;height:6px}
+ #front .timePanel{padding:11px 12px;gap:7px;min-width:0}
+ #front .replay>div{display:grid;grid-template-columns:1fr;gap:0}
+ #front .replay strong{font-size:13px}
+ #front #frontDate{font-size:9px}
+ #front #flowPlay{width:34px;height:34px}
+ #front #slotToggle button{padding:7px 10px;font-size:12px;gap:5px}
+ #front #track button{padding:4px 0;grid-template-columns:1fr;justify-items:center;gap:3px}
+ #front #track i{grid-area:2/1/3/2;height:15px;width:5px}
+ #front #track b{font-size:11px}
+ #front #track span{font-size:10px}
+ #front .filmRow{display:flex;justify-content:center;gap:5px 19px;flex-wrap:wrap;padding:13px 0 14px}
+ #front #sourceHint{max-width:none;width:100%;font-size:11px;text-align:center;text-wrap:balance}
+ #front.cinema .vista{justify-content:flex-end;padding:32px 0}
+ #front.cinema{background:linear-gradient(180deg,#05131f8c,transparent 27%,#041525c9 60%,#051320ed)}
+}
+@media(max-width:550px){
+ #front .groundBar select{padding-left:28px;padding-right:25px}
+ #front .groundBar .icon{left:8px}
+ #front .groundBar label:after{right:9px}
+ .callScope{grid-template-columns:1fr 1fr;gap:6px}
+ .callScope label:nth-child(2){grid-row:2;grid-column:1/-1}
+ .callEntry{display:grid;grid-template-columns:1fr auto;gap:4px 6px}
+ .dialSite{grid-row:1/3}
+ .callEntry .keepCode{justify-self:end;padding:6px}
+ .verifySite,.callFoot button{padding:7px;font-size:12px}
+ .dial .callFoot{gap:7px}
+ .compareRead{padding:12px}
+ .portal .bar #deskCalls{display:none}
+}
+@media(max-width:380px){
+ #front .frontNav #frontBrand{font-size:19px}
+ #front .deskEntry{padding:7px 10px}
+ #front #checkList,#front #exploreMap{padding:9px 12px;font-size:12px}
+ #front .timePanel{padding:9px}
+ #front #slotToggle button{padding:7px}
+ #front #slotToggle svg{display:none}
+ #front .mapCode{gap:9px}
+ #front #groundFoot{font-size:10px}
+ #front #track b{font-size:10px}
+ #front #track span{font-size:9px}
+}
+@media(prefers-reduced-motion:reduce){
+ #front *,#front *:after{transition:none!important;animation:none!important}
+}
+
+.callFoot button.primary{margin:0;width:auto}
+.modal-body:has(.dial){padding:14px 22px 16px}
+.dial .briefMeta{margin-bottom:8px}
+.dial .callScope label{margin:0}
+.dial #callResults{max-height:clamp(168px,calc(87dvh - 355px),422px)}
+.promptCall{padding:14px;background:#e6f6f4;color:#0c4742;margin:14px 0;border-radius:12px}
+.promptCall p{margin:5px 0 0;color:#214d51}
+#nearbyReview+button{margin:10px auto 14px}
+@media(max-width:550px){
+ .modal-body:has(.dial){padding:14px}
+ .callFoot .primary{padding-inline:8px}
+}
+@media(min-width:746px) and (max-width:940px){
+ #front #checkList,#front #exploreMap{padding-inline:10px}
+}

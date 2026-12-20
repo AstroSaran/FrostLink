@@ -6,8 +6,11 @@ const dbReady=new Promise((resolve,reject)=>{
  open.onsuccess=()=>resolve(open.result)
  open.onerror=()=>reject(open.error)
 })
-const shift='delhi-'+(new URL(location.href).searchParams.get('shift')||'initial')
+const shift='delhi-'+(new URL(location.href).searchParams.get('shift')||'field-delhi')
 async function api(path,b){
+ if(path==='directory')return {catalog:cityReport,model:cityModel,net:directories,gaps:gapModel}
+ if(path==='compare')return compareLandmarks(b.phrase)
+ if(path==='interpret')return parseIntake(b.phrase)
  if(path==='example')return example()
  const db=await dbReady
  const trial=path==='trial'||path==='attempt'
@@ -20,7 +23,7 @@ async function api(path,b){
    tx.onabort=()=>reject(tx.error||Error('Storage unavailable'))
    read.onsuccess=()=>{
     try{
-     const data=read.result||seed(trial)
+     const data=read.result||seed(trial,Date.now(),!trial&&shift.startsWith('delhi-blank-'),!trial&&shift.startsWith('delhi-field-'))
      if(path==='trial'){
        answer={id:key}
        data.started=Date.now()

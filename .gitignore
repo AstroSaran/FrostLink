@@ -11,3 +11,14 @@ samconfig.toml
 *.pem
 *.zip
 *.secret
+
+FrostLink-QA.html
+.venv/
+__pycache__/
+*.pid
+.local/
+FrostLink-Layouts.html
+data/public-board.json.tmp
+FrostLink*.html.tmp
+
+web/delhi-night.mp4

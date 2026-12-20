@@ -7,11 +7,21 @@ Parameters:
     NoEcho: true
     AllowedPattern: '[a-f0-9]{64}'
     Description: SHA-256 digest of a high entropy demo passphrase (never enter the passphrase here)
+  SessionEndsAt:
+    Type: Number
+    Description: UTC Unix seconds, no more than 24 hours ahead. Zero leaves the service closed.
+    Default: 0
+    MinValue: 0
   EnableBedrock:
     Type: String
     Default: 'false'
     AllowedValues: ['true','false']
+  EnableTranscribe:
+    Type: String
+    Default: 'false'
+    AllowedValues: ['true','false']
 Conditions:
+  SpeechOn: !Equals [!Ref EnableTranscribe, 'true']
   AiOn: !Equals [!Ref EnableBedrock, 'true']
 Resources:
   DispatchTable:
@@ -46,6 +56,8 @@ Resources:
         Variables:
           TABLE_NAME: !Ref DispatchTable
           DEMO_KEY_HASH: !Ref DemoKeyHash
+          SPEECH_ENABLED: !Ref EnableTranscribe
+          SESSION_ENDS_AT: !Ref SessionEndsAt
           AI_ENABLED: !Ref EnableBedrock
       Policies:
         - Statement:
@@ -57,6 +69,12 @@ Resources:
               - Effect: Allow
                 Action: bedrock:InvokeModel
                 Resource: !Sub 'arn:${AWS::Partition}:bedrock:${AWS::Region}::foundation-model/amazon.nova-lite-v1:0'
+              - !Ref AWS::NoValue
+            - !If
+              - SpeechOn
+              - Effect: Allow
+                Action: transcribe:StartStreamTranscription
+                Resource: '*'
               - !Ref AWS::NoValue
       Events:
         Root:

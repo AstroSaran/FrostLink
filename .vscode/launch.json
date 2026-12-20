@@ -1,0 +1,7 @@
+{
+ "version": "0.2.0",
+ "configurations": [
+  {"type":"node","request":"launch","name":"FrostLink local desk","program":"${workspaceFolder}/desktop.js","cwd":"${workspaceFolder}","console":"integratedTerminal"},
+  {"type":"node","request":"launch","name":"FrostLink test suite","runtimeArgs":["--test"],"cwd":"${workspaceFolder}","console":"integratedTerminal"}
+ ]
+}

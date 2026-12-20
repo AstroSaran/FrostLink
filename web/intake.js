@@ -7,10 +7,14 @@ function parseIntake(raw){
  const counts=phrase.split(/[^\p{L}\p{M}\d]+/u).map(t=>/^\d+$/.test(t)?Number(t):words.findIndex(w=>w.split('|').includes(t))+1).filter(n=>n>0)
  const ambiguous=/\b(no|never|without|not)\b|नहीं|नही|வேண்டாம்|இல்லை/.test(phrase)
  const people=counts.length===1&&counts[0]<=12?counts[0]:''
- return {place:locations.length===1?locations[0]:'',people,
+ const predict=typeof module==='undefined'?predictLandmark:require('./recognize').predictLandmark
+ const result=predict(raw)
+ const conflict=locations.length>1||(locations.length===1&&result.place>=0&&result.place!==locations[0])
+ const place=conflict?'':locations.length===1?locations[0]:result.place<0?'':result.place
+ return {place,people,ml:result,method:place===''?'manual':locations.length===1?'dictionary':'model',
   family:!ambiguous&&/family|परिवार|குடும்ப/.test(phrase),
   accessible:!ambiguous&&/wheelchair|step.free|व्हीलचेयर|சக்கர/.test(phrase),
   urgent:!ambiguous&&/urgent|तुरंत|அவசர/.test(phrase),
-  review:ambiguous||locations.length!==1||!people}
+  review:ambiguous||place===''||!people}
 }
 if(typeof module!=='undefined')module.exports={parseIntake}

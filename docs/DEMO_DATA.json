@@ -1,0 +1,177 @@
+{
+  "source": "DUSIB, 17 Dec 2026 night sample. Only identifier, name, capacity and history are report-derived. Locations and operational data are synthetic.",
+  "places": [
+    {
+      "name": "Old Delhi Railway Station",
+      "lat": 28.6617,
+      "lng": 77.225
+    },
+    {
+      "name": "Kashmere Gate ISBT",
+      "lat": 28.667,
+      "lng": 77.2308
+    },
+    {
+      "name": "Red Fort",
+      "lat": 28.6559,
+      "lng": 77.2401
+    },
+    {
+      "name": "New Delhi Railway Station",
+      "lat": 28.6429,
+      "lng": 77.2193
+    },
+    {
+      "name": "Chandni Chowk",
+      "lat": 28.6565,
+      "lng": 77.226
+    },
+    {
+      "name": "Delhi Gate",
+      "lat": 28.6404,
+      "lng": 77.241
+    },
+    {
+      "name": "Yamuna Bazar",
+      "lat": 28.663,
+      "lng": 77.245
+    },
+    {
+      "name": "Connaught Place",
+      "lat": 28.6315,
+      "lng": 77.2167
+    },
+    {
+      "name": "Civil Lines",
+      "lat": 28.681,
+      "lng": 77.222
+    },
+    {
+      "name": "Jama Masjid",
+      "lat": 28.6503,
+      "lng": 77.2334
+    }
+  ],
+  "shelters": [
+    {
+      "id": "011",
+      "name": "Fatehpuri Station",
+      "capacity": 450,
+      "history": 320,
+      "lat": 28.6603,
+      "lng": 77.2225,
+      "free": 21,
+      "age": 76,
+      "familySpace": true,
+      "stepFree": true
+    },
+    {
+      "id": "252",
+      "name": "Dangal Maidan",
+      "capacity": 100,
+      "history": 23,
+      "lat": 28.6579,
+      "lng": 77.2299,
+      "free": 8,
+      "age": 3,
+      "familySpace": true,
+      "stepFree": true
+    },
+    {
+      "id": "027",
+      "name": "Kashmere Gate",
+      "capacity": 100,
+      "history": 12,
+      "lat": 28.6688,
+      "lng": 77.227,
+      "free": 12,
+      "age": 8,
+      "familySpace": false,
+      "stepFree": true
+    },
+    {
+      "id": "098",
+      "name": "Yamuna Bazar",
+      "capacity": 50,
+      "history": 24,
+      "lat": 28.6618,
+      "lng": 77.248,
+      "free": 1,
+      "age": 5,
+      "familySpace": false,
+      "stepFree": false
+    },
+    {
+      "id": "113",
+      "name": "Jama Masjid",
+      "capacity": 50,
+      "history": 25,
+      "lat": 28.6508,
+      "lng": 77.233,
+      "free": 6,
+      "age": 6,
+      "familySpace": true,
+      "stepFree": true
+    },
+    {
+      "id": "007",
+      "name": "Lahori Gate",
+      "capacity": 350,
+      "history": 124,
+      "lat": 28.659,
+      "lng": 77.2127,
+      "free": 0,
+      "age": 4,
+      "familySpace": false,
+      "stepFree": true
+    },
+    {
+      "id": "025",
+      "name": "Ajmere Gate",
+      "capacity": 120,
+      "history": 18,
+      "lat": 28.6432,
+      "lng": 77.2226,
+      "free": 15,
+      "age": 18,
+      "familySpace": true,
+      "stepFree": false
+    },
+    {
+      "id": "176",
+      "name": "Asaf Ali Road",
+      "capacity": 290,
+      "history": 70,
+      "lat": 28.6417,
+      "lng": 77.236,
+      "free": 5,
+      "age": null,
+      "familySpace": false,
+      "stepFree": true
+    },
+    {
+      "id": "059",
+      "name": "Majnu ka Tilla",
+      "capacity": 100,
+      "history": 23,
+      "lat": 28.699,
+      "lng": 77.228,
+      "free": 10,
+      "age": 10,
+      "familySpace": true,
+      "stepFree": true
+    },
+    {
+      "id": "104",
+      "name": "Bangla Sahib",
+      "capacity": 50,
+      "history": 37,
+      "lat": 28.626,
+      "lng": 77.209,
+      "free": 7,
+      "age": 12,
+      "familySpace": false,
+      "stepFree": true
+    }
+  ]
+}

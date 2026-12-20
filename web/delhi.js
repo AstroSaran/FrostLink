@@ -9,7 +9,7 @@ function drawDelhi(map){
  const paths=(arr,color,width)=>arr.map(d=>'<path d="'+d+'" stroke="'+color+'" stroke-width="'+width+'"/>').join('')
  const svg=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2000 1940" width="3000" height="2910">
  <defs><pattern id="blocks" width="105" height="86" patternTransform="rotate(-14)" patternUnits="userSpaceOnUse">
- <rect width="105" height="86" fill="#ecece7"/>
+ <rect width="105" height="86" fill="#e5ebed"/>
  <path fill="#e3e6e3" d="M4 4h19v24H4zM29 5h37v9H29zM68 42h28v23H68zM31 45h19v22H31zM4 52h19v28H4z"/>
  <path fill="none" stroke="white" stroke-width="2.8" d="M0 1h105M1 0v86M26 0v85M0 32l70 6 35-2M62 0v38l-8 48M26 71l79-1M76 0v36M29 18h47M0 48h26M92 39v33"/></pattern></defs>
  <rect width="2000" height="1940" fill="url(#blocks)"/>
@@ -32,4 +32,40 @@ function drawDelhi(map){
  map.setMinZoom(12.5)
  map.setMaxZoom(16)
  map.setView([28.6564,77.231],13.5)
+}
+
+// Field desks use a geographic grid. No invented roads or boundaries.
+function drawFieldGrid(map,polygons){
+ map.getContainer().classList.add('fieldGrid')
+ map.setMaxBounds([[27.6,74.7],[29.7,79.7]])
+ map.setView([28.65,77.21],11)
+ const grid=L.layerGroup().addTo(map)
+ for(const [i,ring] of Object.values(polygons).entries()){
+  L.polygon(ring.map(([lng,lat])=>[lat,lng]),{
+   weight:1.35,color:'#7d9fbd',opacity:.83,interactive:false,className:'fieldOutline',
+   fillColor:['#eff9fe','#e2eefb','#d4f4ef','#e3f6ff'][i%4],fillOpacity:.86
+  }).addTo(grid)
+ }
+ const style={weight:1,color:'#97b8c7',opacity:0.27,interactive:false}
+ for(let i=565;i<=580;i++)L.polyline([[i/20,76.5],[i/20,77.8]],style).addTo(grid)
+ for(let i=1530;i<=1555;i++)L.polyline([[28.25,i/20],[29,i/20]],style).addTo(grid)
+ L.control.scale({imperial:false,position:'bottomleft',maxWidth:95}).addTo(map)
+ map.attributionControl.addAttribution('DUSIB map references / offline')
+}
+function districtLabels(layer,pins,map){
+ const labels=new Map()
+ for(const s of pins){
+  if(!s.district)continue
+  if(!labels.has(s.district))labels.set(s.district,[])
+  labels.get(s.district).push(s.pin)
+ }
+ const median=nums=>nums.sort((a,b)=>a-b)[Math.floor(nums.length/2)]
+ const placed=[]
+ for(const [name,points] of labels){
+  const pos=[median(points.map(x=>x[0])),median(points.map(x=>x[1]))]
+  const p=map.latLngToLayerPoint(pos)
+  if(placed.some(x=>Math.abs(p.x-x.x)<89&&Math.abs(p.y-x.y)<25))continue
+  placed.push(p)
+  L.marker(pos,{keyboard:false,interactive:false,icon:L.divIcon({className:'districtTag',iconSize:[96,20],iconAnchor:[48,25],html:name})}).addTo(layer)
+ }
 }

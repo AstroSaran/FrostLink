@@ -1,0 +1,511 @@
+{
+  "Chennai": {
+    "publisher": "Greater Chennai Corporation",
+    "sources": [
+      "https://www.chennaicorporation.gov.in/gcc/pdf/Night%20Shelter%20Details.pdf"
+    ],
+    "rows": [
+      {
+        "id": "MAA-001",
+        "zone": "Zone 1",
+        "ward": "5",
+        "name": "Wimco Nagar",
+        "type": "Women",
+        "source": 0
+      },
+      {
+        "id": "MAA-002",
+        "zone": "Zone 1",
+        "ward": "5",
+        "name": "Thiru Nagar",
+        "type": "Men",
+        "source": 0
+      },
+      {
+        "id": "MAA-003",
+        "zone": "Zone 2",
+        "ward": "19",
+        "name": "Mathur, Manali",
+        "type": "Men",
+        "source": 0
+      },
+      {
+        "id": "MAA-004",
+        "zone": "Zone 3",
+        "ward": "26",
+        "name": "CMDA terminal, Madhavaram",
+        "type": "Men",
+        "source": 0
+      },
+      {
+        "id": "MAA-005",
+        "zone": "Zone 3",
+        "ward": "27",
+        "name": "Aavin, Madhavaram",
+        "type": "Men",
+        "source": 0
+      },
+      {
+        "id": "MAA-006",
+        "zone": "Zone 4",
+        "ward": "43",
+        "name": "CD Hospital, TH Road",
+        "type": "Girls",
+        "source": 0
+      },
+      {
+        "id": "MAA-007",
+        "zone": "Zone 4",
+        "ward": "43",
+        "name": "CD Hospital, TH Road",
+        "type": "Women",
+        "source": 0
+      },
+      {
+        "id": "MAA-008",
+        "zone": "Zone 5",
+        "ward": "51",
+        "name": "RSRM, Royapuram",
+        "type": "Hospital · Women",
+        "source": 0
+      },
+      {
+        "id": "MAA-009",
+        "zone": "Zone 5",
+        "ward": "51",
+        "name": "RSRM, Royapuram",
+        "type": "Hospital · Men",
+        "source": 0
+      },
+      {
+        "id": "MAA-010",
+        "zone": "Zone 5",
+        "ward": "52",
+        "name": "Stanley Hospital",
+        "type": "Hospital · Men",
+        "source": 0
+      },
+      {
+        "id": "MAA-011",
+        "zone": "Zone 5",
+        "ward": "55",
+        "name": "Stanley Hospital",
+        "type": "Hospital · Women",
+        "source": 0
+      },
+      {
+        "id": "MAA-012",
+        "zone": "Zone 5",
+        "ward": "58",
+        "name": "Periamet",
+        "type": "Older women",
+        "source": 0
+      },
+      {
+        "id": "MAA-013",
+        "zone": "Zone 5",
+        "ward": "61",
+        "name": "Egmore, Driver Street",
+        "type": "Support · Women",
+        "source": 0
+      },
+      {
+        "id": "MAA-014",
+        "zone": "Zone 5",
+        "ward": "61",
+        "name": "Egmore, IOG",
+        "type": "Hospital · Men",
+        "source": 0
+      },
+      {
+        "id": "MAA-015",
+        "zone": "Zone 5",
+        "ward": "59",
+        "name": "Parry’s Corner",
+        "type": "Men",
+        "source": 0
+      },
+      {
+        "id": "MAA-016",
+        "zone": "Zone 5",
+        "ward": "59",
+        "name": "Rajiv Gandhi GH",
+        "type": "Hospital · Men",
+        "source": 0
+      },
+      {
+        "id": "MAA-017",
+        "zone": "Zone 5",
+        "ward": "59",
+        "name": "Rajiv Gandhi GH",
+        "type": "Hospital · Women",
+        "source": 0
+      },
+      {
+        "id": "MAA-018",
+        "zone": "Zone 5",
+        "ward": "60",
+        "name": "Ibrahim Street",
+        "type": "Women",
+        "source": 0
+      },
+      {
+        "id": "MAA-019",
+        "zone": "Zone 5",
+        "ward": "61",
+        "name": "Egmore, ICH",
+        "type": "Hospital · Women",
+        "source": 0
+      },
+      {
+        "id": "MAA-020",
+        "zone": "Zone 5",
+        "ward": "63",
+        "name": "Pycrofts Road",
+        "type": "Support · Men",
+        "source": 0
+      },
+      {
+        "id": "MAA-021",
+        "zone": "Zone 5",
+        "ward": "63",
+        "name": "Pycrofts Road",
+        "type": "Support · Women",
+        "source": 0
+      },
+      {
+        "id": "MAA-022",
+        "zone": "Zone 6",
+        "ward": "67",
+        "name": "Venus, Perambur",
+        "type": "Older adults",
+        "source": 0
+      },
+      {
+        "id": "MAA-023",
+        "zone": "Zone 6",
+        "ward": "73",
+        "name": "Pulianthope",
+        "type": "Women",
+        "source": 0
+      },
+      {
+        "id": "MAA-024",
+        "zone": "Zone 6",
+        "ward": "76",
+        "name": "Purasaiwakkam",
+        "type": "Support · Men",
+        "source": 0
+      },
+      {
+        "id": "MAA-025",
+        "zone": "Zone 6",
+        "ward": "77",
+        "name": "Choolai",
+        "type": "Men",
+        "source": 0
+      },
+      {
+        "id": "MAA-026",
+        "zone": "Zone 6",
+        "ward": "77",
+        "name": "Pattalam",
+        "type": "Men",
+        "source": 0
+      },
+      {
+        "id": "MAA-027",
+        "zone": "Zone 7",
+        "ward": "79",
+        "name": "Ambattur, Ramnagar",
+        "type": "Men",
+        "source": 0
+      },
+      {
+        "id": "MAA-028",
+        "zone": "Zone 8",
+        "ward": "100",
+        "name": "Kilpauk Medical College",
+        "type": "Hospital · Men",
+        "source": 0
+      },
+      {
+        "id": "MAA-029",
+        "zone": "Zone 8",
+        "ward": "100",
+        "name": "Kilpauk Medical College",
+        "type": "Hospital · Women",
+        "source": 0
+      },
+      {
+        "id": "MAA-030",
+        "zone": "Zone 8",
+        "ward": "107",
+        "name": "Aminjikarai",
+        "type": "Specialist · Men",
+        "source": 0
+      },
+      {
+        "id": "MAA-031",
+        "zone": "Zone 8",
+        "ward": "108",
+        "name": "Chetpet",
+        "type": "Transgender",
+        "source": 0
+      },
+      {
+        "id": "MAA-032",
+        "zone": "Zone 9",
+        "ward": "114 - A",
+        "name": "Marina, Anna Square",
+        "type": "Family",
+        "source": 0
+      },
+      {
+        "id": "MAA-033",
+        "zone": "Zone 9",
+        "ward": "110",
+        "name": "Nungambakkam",
+        "type": "Disability · Women",
+        "source": 0
+      },
+      {
+        "id": "MAA-034",
+        "zone": "Zone 9",
+        "ward": "114",
+        "name": "Kasturba Gandhi Hospital",
+        "type": "Hospital · Women",
+        "source": 0
+      },
+      {
+        "id": "MAA-035",
+        "zone": "Zone 9",
+        "ward": "114",
+        "name": "Kasturba Gandhi Hospital",
+        "type": "Hospital · Men",
+        "source": 0
+      },
+      {
+        "id": "MAA-036",
+        "zone": "Zone 9",
+        "ward": "114",
+        "name": "Triplicane",
+        "type": "Women",
+        "source": 0
+      },
+      {
+        "id": "MAA-037",
+        "zone": "Zone 9",
+        "ward": "117",
+        "name": "Teynampet, Giriyappa Road",
+        "type": "Men",
+        "source": 0
+      },
+      {
+        "id": "MAA-038",
+        "zone": "Zone 9",
+        "ward": "119",
+        "name": "Royapettah",
+        "type": "Older women",
+        "source": 0
+      },
+      {
+        "id": "MAA-039",
+        "zone": "Zone 9",
+        "ward": "122",
+        "name": "Teynampet, Seethalakshmi",
+        "type": "Women",
+        "source": 0
+      },
+      {
+        "id": "MAA-040",
+        "zone": "Zone 9",
+        "ward": "122",
+        "name": "Nandanam",
+        "type": "Older men",
+        "source": 0
+      },
+      {
+        "id": "MAA-041",
+        "zone": "Zone 9",
+        "ward": "123",
+        "name": "Mandaveli, Gurupuram",
+        "type": "Men",
+        "source": 0
+      },
+      {
+        "id": "MAA-042",
+        "zone": "Zone 9",
+        "ward": "124",
+        "name": "Mandaveli, Market Street",
+        "type": "Men",
+        "source": 0
+      },
+      {
+        "id": "MAA-043",
+        "zone": "Zone 9",
+        "ward": "125",
+        "name": "Mylapore",
+        "type": "Boys",
+        "source": 0
+      },
+      {
+        "id": "MAA-044",
+        "zone": "Zone 9",
+        "ward": "125",
+        "name": "Santhome",
+        "type": "Women",
+        "source": 0
+      },
+      {
+        "id": "MAA-045",
+        "zone": "Zone 10",
+        "ward": "139",
+        "name": "West Mambalam",
+        "type": "Support · Men",
+        "source": 0
+      },
+      {
+        "id": "MAA-046",
+        "zone": "Zone 10",
+        "ward": "142",
+        "name": "Saidapet",
+        "type": "Men",
+        "source": 0
+      },
+      {
+        "id": "MAA-047",
+        "zone": "Zone 11",
+        "ward": "151",
+        "name": "Chinna Porur",
+        "type": "Boys",
+        "source": 0
+      },
+      {
+        "id": "MAA-048",
+        "zone": "Zone 13",
+        "ward": "174",
+        "name": "Adyar",
+        "type": "Girls",
+        "source": 0
+      },
+      {
+        "id": "MAA-049",
+        "zone": "Zone 13",
+        "ward": "178",
+        "name": "Tharamani, Thiruvalluvar",
+        "type": "Men",
+        "source": 0
+      },
+      {
+        "id": "MAA-050",
+        "zone": "Zone 13",
+        "ward": "178",
+        "name": "Tharamani, Godhavai",
+        "type": "Women",
+        "source": 0
+      },
+      {
+        "id": "MAA-051",
+        "zone": "Zone 13",
+        "ward": "179",
+        "name": "Thiruvanmiyur",
+        "type": "Boys",
+        "source": 0
+      },
+      {
+        "id": "MAA-052",
+        "zone": "Zone 14",
+        "ward": "188",
+        "name": "Madipakkam",
+        "type": "Women",
+        "source": 0
+      },
+      {
+        "id": "MAA-053",
+        "zone": "Zone 14",
+        "ward": "191",
+        "name": "Medavakkam",
+        "type": "Women",
+        "source": 0
+      },
+      {
+        "id": "MAA-054",
+        "zone": "Zone 15",
+        "ward": "194",
+        "name": "Injambakkam",
+        "type": "Men",
+        "source": 0
+      },
+      {
+        "id": "MAA-055",
+        "zone": "Zone 15",
+        "ward": "198",
+        "name": "Karapakkam",
+        "type": "Women",
+        "source": 0
+      }
+    ]
+  },
+  "Surat": {
+    "publisher": "Surat Municipal Corporation",
+    "sources": [
+      "https://www.suratmunicipal.gov.in/Zones/ZoneFacilities?Category=saJGHEgDj5Vq1Gt3LTnjs2npuFHYPvGnp6e8TDyihu4%3D&ZoneId=Ya44T92oZIv3Uw9DKIMVwQ%3D%3D",
+      "https://www.suratmunicipal.gov.in/Zones/ZoneFacilities/?Category=saJGHEgDj5Vq1Gt3LTnjs2npuFHYPvGnp6e8TDyihu4%3D&ZoneId=NZCQm6DXhojGS1zR6oPE5Q%3D%3D",
+      "https://www.suratmunicipal.gov.in/Zones/ZoneFacilities?Category=saJGHEgDj5Vq1Gt3LTnjs2npuFHYPvGnp6e8TDyihu4%3D&ZoneId=cr2vE8NwKbvzeGl4zCq0WA%3D%3D",
+      "https://www.suratmunicipal.gov.in/Zones/ZoneFacilities?Category=saJGHEgDj5Vq1Gt3LTnjs2npuFHYPvGnp6e8TDyihu4%3D&ZoneId=Ku09L8Ue9Sbr52Iwilg04g%3D%3D",
+      "https://www.suratmunicipal.gov.in/Zones/ZoneFacilities?Category=saJGHEgDj5Vq1Gt3LTnjs2npuFHYPvGnp6e8TDyihu4%3D&ZoneId=OyceVMXafAK2tDQcWQgu1Q%3D%3D"
+    ],
+    "rows": [
+      {
+        "id": "STV-001",
+        "name": "Katargam",
+        "zone": "North",
+        "type": "Urban shelter",
+        "source": 0
+      },
+      {
+        "id": "STV-002",
+        "name": "Gorat Road, Rander",
+        "zone": "West",
+        "type": "Urban shelter",
+        "source": 1
+      },
+      {
+        "id": "STV-003",
+        "name": "Mora Bhagal",
+        "zone": "West",
+        "type": "Urban shelter",
+        "source": 1
+      },
+      {
+        "id": "STV-004",
+        "name": "Althan, Soham Circle",
+        "zone": "South West",
+        "type": "Urban shelter",
+        "source": 2
+      },
+      {
+        "id": "STV-005",
+        "name": "Bhestan, Unity Estate",
+        "zone": "South A",
+        "type": "Urban shelter",
+        "source": 3
+      },
+      {
+        "id": "STV-006",
+        "name": "Umarwada, SMIMER",
+        "zone": "East A",
+        "type": "Urban shelter",
+        "source": 4
+      },
+      {
+        "id": "STV-007",
+        "name": "Magob, Dumbhal",
+        "zone": "East A",
+        "type": "Urban shelter",
+        "source": 4
+      }
+    ]
+  }
+}

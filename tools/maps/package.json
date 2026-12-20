@@ -1,0 +1,10 @@
+{
+  "name": "frostlink-cartography",
+  "private": true,
+  "type": "module",
+  "scripts": { "refresh": "node --use-system-ca extract.mjs" },
+  "dependencies": {
+    "@mapbox/vector-tile": "2.0.4",
+    "pbf": "4.0.1"
+  }
+}

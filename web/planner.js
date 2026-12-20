@@ -1,13 +1,13 @@
 // Search up to six groups. The limit bounds browser work, independent of server size.
 function planQueue(entries,limit=50000){
  const rows=entries.slice(0,6).map(({request,matches})=>({
-  request,choices:matches.filter(m=>m.allowed).sort((a,b)=>b.score-a.score||a.distance-b.distance)
+  request,choices:matches.filter(m=>m.allowed).sort((a,b)=>b.score-a.score||(a.distance??Infinity)-(b.distance??Infinity))
  }))
  const free=new Map()
  for(const row of rows)for(const s of row.choices)free.set(s.id,Math.min(free.get(s.id)??Infinity,s.free))
  const left=new Map(free)
  const greedy=rows.map(({choices,request:r})=>{
-  const pick=choices.slice().sort((a,b)=>a.distance-b.distance).find(s=>left.get(s.id)>=r.people)
+  const pick=choices.slice().sort((a,b)=>(a.distance??Infinity)-(b.distance??Infinity)).find(s=>left.get(s.id)>=r.people)
   if(pick)left.set(pick.id,left.get(pick.id)-r.people)
   return pick||null
  })

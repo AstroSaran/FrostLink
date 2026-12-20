@@ -1,0 +1,352 @@
+[
+  {
+    "text": "ol dilli station",
+    "label": 0,
+    "prediction": -1
+  },
+  {
+    "text": "purana delhi rail",
+    "label": 0,
+    "prediction": -1
+  },
+  {
+    "text": "heading to delhi jn",
+    "label": 0,
+    "prediction": -1
+  },
+  {
+    "text": "पुरानी दिल्ली जंक्शन पर दो लोग",
+    "label": 0,
+    "prediction": 0
+  },
+  {
+    "text": "பழைய தில்லி ரயில் நிலையம்",
+    "label": 0,
+    "prediction": -1
+  },
+  {
+    "text": "kasmere gat",
+    "label": 1,
+    "prediction": 1
+  },
+  {
+    "text": "two by kashmiri bus stand",
+    "label": 1,
+    "prediction": 1
+  },
+  {
+    "text": "kashmree gte isbt",
+    "label": 1,
+    "prediction": 1
+  },
+  {
+    "text": "कश्मीरी गेट के पास",
+    "label": 1,
+    "prediction": 1
+  },
+  {
+    "text": "காஷ்மீர் கேட் அருகே",
+    "label": 1,
+    "prediction": 1
+  },
+  {
+    "text": "two people at redd fort",
+    "label": 2,
+    "prediction": 2
+  },
+  {
+    "text": "laal quila gate",
+    "label": 2,
+    "prediction": 2
+  },
+  {
+    "text": "lal qla",
+    "label": 2,
+    "prediction": 2
+  },
+  {
+    "text": "लाल किले के बाहर",
+    "label": 2,
+    "prediction": 2
+  },
+  {
+    "text": "செங்கோட்டைக்கு அருகில்",
+    "label": 2,
+    "prediction": 2
+  },
+  {
+    "text": "new delhi railwy stn",
+    "label": 3,
+    "prediction": 3
+  },
+  {
+    "text": "one near ndls exit",
+    "label": 3,
+    "prediction": 3
+  },
+  {
+    "text": "nayi dili",
+    "label": 3,
+    "prediction": 3
+  },
+  {
+    "text": "नई दिल्ली रेलवे के पास",
+    "label": 3,
+    "prediction": -1
+  },
+  {
+    "text": "புது தில்லி ரயில்",
+    "label": 3,
+    "prediction": 3
+  },
+  {
+    "text": "chadni chouk",
+    "label": 4,
+    "prediction": 4
+  },
+  {
+    "text": "outside chandni bazar",
+    "label": 4,
+    "prediction": 4
+  },
+  {
+    "text": "chandni chock",
+    "label": 4,
+    "prediction": 4
+  },
+  {
+    "text": "चाँदनी चौक के बाहर",
+    "label": 4,
+    "prediction": 4
+  },
+  {
+    "text": "சாந்த்னி சௌக் அருகில்",
+    "label": 4,
+    "prediction": 4
+  },
+  {
+    "text": "dehli gat",
+    "label": 5,
+    "prediction": 5
+  },
+  {
+    "text": "family near delhi gate exit",
+    "label": 5,
+    "prediction": 5
+  },
+  {
+    "text": "dili darwaja",
+    "label": 5,
+    "prediction": -1
+  },
+  {
+    "text": "दिल्ली गेट के पास",
+    "label": 5,
+    "prediction": -1
+  },
+  {
+    "text": "தில்லி கேட் பக்கம்",
+    "label": 5,
+    "prediction": 5
+  },
+  {
+    "text": "yamunna bazr",
+    "label": 6,
+    "prediction": 6
+  },
+  {
+    "text": "3 near jamuna market",
+    "label": 6,
+    "prediction": 6
+  },
+  {
+    "text": "yamna bajar",
+    "label": 6,
+    "prediction": 6
+  },
+  {
+    "text": "यमुना बाजार के बाहर",
+    "label": 6,
+    "prediction": 6
+  },
+  {
+    "text": "யமுனா சந்தை அருகே",
+    "label": 6,
+    "prediction": 6
+  },
+  {
+    "text": "2 at connaght place",
+    "label": 7,
+    "prediction": 7
+  },
+  {
+    "text": "connot place",
+    "label": 7,
+    "prediction": 7
+  },
+  {
+    "text": "rajeev chawk",
+    "label": 7,
+    "prediction": -1
+  },
+  {
+    "text": "राजीव चौक के पास",
+    "label": 7,
+    "prediction": 7
+  },
+  {
+    "text": "கன்னாட் பிளேஸ் பக்கம்",
+    "label": 7,
+    "prediction": 7
+  },
+  {
+    "text": "civil lynes",
+    "label": 8,
+    "prediction": 8
+  },
+  {
+    "text": "near sivillines",
+    "label": 8,
+    "prediction": 8
+  },
+  {
+    "text": "cvil lines stop",
+    "label": 8,
+    "prediction": 8
+  },
+  {
+    "text": "सिविल लाइंस के पास",
+    "label": 8,
+    "prediction": 8
+  },
+  {
+    "text": "சிவில் லைன்ஸ் அருகில்",
+    "label": 8,
+    "prediction": 8
+  },
+  {
+    "text": "jama masjidd",
+    "label": 9,
+    "prediction": 9
+  },
+  {
+    "text": "three near jama masjed",
+    "label": 9,
+    "prediction": 9
+  },
+  {
+    "text": "jama msjd exit",
+    "label": 9,
+    "prediction": 9
+  },
+  {
+    "text": "जामा मस्जिद के सामने",
+    "label": 9,
+    "prediction": 9
+  },
+  {
+    "text": "ஜாமா மஸ்ஜித் பக்கம்",
+    "label": 9,
+    "prediction": 9
+  },
+  {
+    "text": "saket",
+    "label": -1,
+    "prediction": -1
+  },
+  {
+    "text": "delhi airport",
+    "label": -1,
+    "prediction": -1
+  },
+  {
+    "text": "agra fort",
+    "label": -1,
+    "prediction": 2
+  },
+  {
+    "text": "unknown",
+    "label": -1,
+    "prediction": -1
+  },
+  {
+    "text": "bus terminal",
+    "label": -1,
+    "prediction": -1
+  },
+  {
+    "text": "dwarka",
+    "label": -1,
+    "prediction": -1
+  },
+  {
+    "text": "south delhi",
+    "label": -1,
+    "prediction": -1
+  },
+  {
+    "text": "old town",
+    "label": -1,
+    "prediction": 0
+  },
+  {
+    "text": "platform 3",
+    "label": -1,
+    "prediction": -1
+  },
+  {
+    "text": "gate number two",
+    "label": -1,
+    "prediction": -1
+  },
+  {
+    "text": "need four beds",
+    "label": -1,
+    "prediction": -1
+  },
+  {
+    "text": "chennai central",
+    "label": -1,
+    "prediction": -1
+  },
+  {
+    "text": "near market",
+    "label": -1,
+    "prediction": -1
+  },
+  {
+    "text": "metro station",
+    "label": -1,
+    "prediction": -1
+  },
+  {
+    "text": "लाल बाग",
+    "label": -1,
+    "prediction": 2
+  },
+  {
+    "text": "तीन लोग",
+    "label": -1,
+    "prediction": -1
+  },
+  {
+    "text": "कृपया मदद करें",
+    "label": -1,
+    "prediction": -1
+  },
+  {
+    "text": "மதுரை",
+    "label": -1,
+    "prediction": -1
+  },
+  {
+    "text": "பேருந்து நிறுத்தம்",
+    "label": -1,
+    "prediction": -1
+  },
+  {
+    "text": "இரண்டு பேர்",
+    "label": -1,
+    "prediction": -1
+  }
+]

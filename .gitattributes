@@ -1,0 +1,10 @@
+*.tsv text eol=lf
+*.js text eol=lf
+*.cmd text eol=crlf
+*.py text eol=lf
+*.md text eol=lf
+
+ml/gpu/*.json text eol=crlf
+data/*.json text eol=lf
+ml/outlook.json text eol=lf
+ml/gpu/model.json -text

@@ -1,0 +1,352 @@
+[
+ {
+  "text": "ol dilli station",
+  "label": 0,
+  "prediction": -1
+ },
+ {
+  "text": "purana delhi rail",
+  "label": 0,
+  "prediction": -1
+ },
+ {
+  "text": "heading to delhi jn",
+  "label": 0,
+  "prediction": -1
+ },
+ {
+  "text": "\u092a\u0941\u0930\u093e\u0928\u0940 \u0926\u093f\u0932\u094d\u0932\u0940 \u091c\u0902\u0915\u094d\u0936\u0928 \u092a\u0930 \u0926\u094b \u0932\u094b\u0917",
+  "label": 0,
+  "prediction": 0
+ },
+ {
+  "text": "\u0baa\u0bb4\u0bc8\u0baf \u0ba4\u0bbf\u0bb2\u0bcd\u0bb2\u0bbf \u0bb0\u0baf\u0bbf\u0bb2\u0bcd \u0ba8\u0bbf\u0bb2\u0bc8\u0baf\u0bae\u0bcd",
+  "label": 0,
+  "prediction": 0
+ },
+ {
+  "text": "kasmere gat",
+  "label": 1,
+  "prediction": 1
+ },
+ {
+  "text": "two by kashmiri bus stand",
+  "label": 1,
+  "prediction": 1
+ },
+ {
+  "text": "kashmree gte isbt",
+  "label": 1,
+  "prediction": 1
+ },
+ {
+  "text": "\u0915\u0936\u094d\u092e\u0940\u0930\u0940 \u0917\u0947\u091f \u0915\u0947 \u092a\u093e\u0938",
+  "label": 1,
+  "prediction": 1
+ },
+ {
+  "text": "\u0b95\u0bbe\u0bb7\u0bcd\u0bae\u0bc0\u0bb0\u0bcd \u0b95\u0bc7\u0b9f\u0bcd \u0b85\u0bb0\u0bc1\u0b95\u0bc7",
+  "label": 1,
+  "prediction": 1
+ },
+ {
+  "text": "two people at redd fort",
+  "label": 2,
+  "prediction": 2
+ },
+ {
+  "text": "laal quila gate",
+  "label": 2,
+  "prediction": 2
+ },
+ {
+  "text": "lal qla",
+  "label": 2,
+  "prediction": 2
+ },
+ {
+  "text": "\u0932\u093e\u0932 \u0915\u093f\u0932\u0947 \u0915\u0947 \u092c\u093e\u0939\u0930",
+  "label": 2,
+  "prediction": 2
+ },
+ {
+  "text": "\u0b9a\u0bc6\u0b99\u0bcd\u0b95\u0bcb\u0b9f\u0bcd\u0b9f\u0bc8\u0b95\u0bcd\u0b95\u0bc1 \u0b85\u0bb0\u0bc1\u0b95\u0bbf\u0bb2\u0bcd",
+  "label": 2,
+  "prediction": 2
+ },
+ {
+  "text": "new delhi railwy stn",
+  "label": 3,
+  "prediction": 3
+ },
+ {
+  "text": "one near ndls exit",
+  "label": 3,
+  "prediction": 3
+ },
+ {
+  "text": "nayi dili",
+  "label": 3,
+  "prediction": 3
+ },
+ {
+  "text": "\u0928\u0908 \u0926\u093f\u0932\u094d\u0932\u0940 \u0930\u0947\u0932\u0935\u0947 \u0915\u0947 \u092a\u093e\u0938",
+  "label": 3,
+  "prediction": 3
+ },
+ {
+  "text": "\u0baa\u0bc1\u0ba4\u0bc1 \u0ba4\u0bbf\u0bb2\u0bcd\u0bb2\u0bbf \u0bb0\u0baf\u0bbf\u0bb2\u0bcd",
+  "label": 3,
+  "prediction": 3
+ },
+ {
+  "text": "chadni chouk",
+  "label": 4,
+  "prediction": 4
+ },
+ {
+  "text": "outside chandni bazar",
+  "label": 4,
+  "prediction": -1
+ },
+ {
+  "text": "chandni chock",
+  "label": 4,
+  "prediction": 4
+ },
+ {
+  "text": "\u091a\u093e\u0901\u0926\u0928\u0940 \u091a\u094c\u0915 \u0915\u0947 \u092c\u093e\u0939\u0930",
+  "label": 4,
+  "prediction": 4
+ },
+ {
+  "text": "\u0b9a\u0bbe\u0ba8\u0bcd\u0ba4\u0bcd\u0ba9\u0bbf \u0b9a\u0bcc\u0b95\u0bcd \u0b85\u0bb0\u0bc1\u0b95\u0bbf\u0bb2\u0bcd",
+  "label": 4,
+  "prediction": 4
+ },
+ {
+  "text": "dehli gat",
+  "label": 5,
+  "prediction": 5
+ },
+ {
+  "text": "family near delhi gate exit",
+  "label": 5,
+  "prediction": 5
+ },
+ {
+  "text": "dili darwaja",
+  "label": 5,
+  "prediction": 5
+ },
+ {
+  "text": "\u0926\u093f\u0932\u094d\u0932\u0940 \u0917\u0947\u091f \u0915\u0947 \u092a\u093e\u0938",
+  "label": 5,
+  "prediction": 5
+ },
+ {
+  "text": "\u0ba4\u0bbf\u0bb2\u0bcd\u0bb2\u0bbf \u0b95\u0bc7\u0b9f\u0bcd \u0baa\u0b95\u0bcd\u0b95\u0bae\u0bcd",
+  "label": 5,
+  "prediction": 5
+ },
+ {
+  "text": "yamunna bazr",
+  "label": 6,
+  "prediction": 6
+ },
+ {
+  "text": "3 near jamuna market",
+  "label": 6,
+  "prediction": 6
+ },
+ {
+  "text": "yamna bajar",
+  "label": 6,
+  "prediction": 6
+ },
+ {
+  "text": "\u092f\u092e\u0941\u0928\u093e \u092c\u093e\u091c\u093e\u0930 \u0915\u0947 \u092c\u093e\u0939\u0930",
+  "label": 6,
+  "prediction": 6
+ },
+ {
+  "text": "\u0baf\u0bae\u0bc1\u0ba9\u0bbe \u0b9a\u0ba8\u0bcd\u0ba4\u0bc8 \u0b85\u0bb0\u0bc1\u0b95\u0bc7",
+  "label": 6,
+  "prediction": 6
+ },
+ {
+  "text": "2 at connaght place",
+  "label": 7,
+  "prediction": 7
+ },
+ {
+  "text": "connot place",
+  "label": 7,
+  "prediction": 7
+ },
+ {
+  "text": "rajeev chawk",
+  "label": 7,
+  "prediction": -1
+ },
+ {
+  "text": "\u0930\u093e\u091c\u0940\u0935 \u091a\u094c\u0915 \u0915\u0947 \u092a\u093e\u0938",
+  "label": 7,
+  "prediction": 7
+ },
+ {
+  "text": "\u0b95\u0ba9\u0bcd\u0ba9\u0bbe\u0b9f\u0bcd \u0baa\u0bbf\u0bb3\u0bc7\u0bb8\u0bcd \u0baa\u0b95\u0bcd\u0b95\u0bae\u0bcd",
+  "label": 7,
+  "prediction": 7
+ },
+ {
+  "text": "civil lynes",
+  "label": 8,
+  "prediction": 8
+ },
+ {
+  "text": "near sivillines",
+  "label": 8,
+  "prediction": 8
+ },
+ {
+  "text": "cvil lines stop",
+  "label": 8,
+  "prediction": 8
+ },
+ {
+  "text": "\u0938\u093f\u0935\u093f\u0932 \u0932\u093e\u0907\u0902\u0938 \u0915\u0947 \u092a\u093e\u0938",
+  "label": 8,
+  "prediction": 8
+ },
+ {
+  "text": "\u0b9a\u0bbf\u0bb5\u0bbf\u0bb2\u0bcd \u0bb2\u0bc8\u0ba9\u0bcd\u0bb8\u0bcd \u0b85\u0bb0\u0bc1\u0b95\u0bbf\u0bb2\u0bcd",
+  "label": 8,
+  "prediction": 8
+ },
+ {
+  "text": "jama masjidd",
+  "label": 9,
+  "prediction": 9
+ },
+ {
+  "text": "three near jama masjed",
+  "label": 9,
+  "prediction": 9
+ },
+ {
+  "text": "jama msjd exit",
+  "label": 9,
+  "prediction": -1
+ },
+ {
+  "text": "\u091c\u093e\u092e\u093e \u092e\u0938\u094d\u091c\u093f\u0926 \u0915\u0947 \u0938\u093e\u092e\u0928\u0947",
+  "label": 9,
+  "prediction": 9
+ },
+ {
+  "text": "\u0b9c\u0bbe\u0bae\u0bbe \u0bae\u0bb8\u0bcd\u0b9c\u0bbf\u0ba4\u0bcd \u0baa\u0b95\u0bcd\u0b95\u0bae\u0bcd",
+  "label": 9,
+  "prediction": 9
+ },
+ {
+  "text": "saket",
+  "label": -1,
+  "prediction": -1
+ },
+ {
+  "text": "delhi airport",
+  "label": -1,
+  "prediction": -1
+ },
+ {
+  "text": "agra fort",
+  "label": -1,
+  "prediction": -1
+ },
+ {
+  "text": "unknown",
+  "label": -1,
+  "prediction": -1
+ },
+ {
+  "text": "bus terminal",
+  "label": -1,
+  "prediction": -1
+ },
+ {
+  "text": "dwarka",
+  "label": -1,
+  "prediction": -1
+ },
+ {
+  "text": "south delhi",
+  "label": -1,
+  "prediction": -1
+ },
+ {
+  "text": "old town",
+  "label": -1,
+  "prediction": -1
+ },
+ {
+  "text": "platform 3",
+  "label": -1,
+  "prediction": -1
+ },
+ {
+  "text": "gate number two",
+  "label": -1,
+  "prediction": -1
+ },
+ {
+  "text": "need four beds",
+  "label": -1,
+  "prediction": -1
+ },
+ {
+  "text": "chennai central",
+  "label": -1,
+  "prediction": -1
+ },
+ {
+  "text": "near market",
+  "label": -1,
+  "prediction": -1
+ },
+ {
+  "text": "metro station",
+  "label": -1,
+  "prediction": -1
+ },
+ {
+  "text": "\u0932\u093e\u0932 \u092c\u093e\u0917",
+  "label": -1,
+  "prediction": -1
+ },
+ {
+  "text": "\u0924\u0940\u0928 \u0932\u094b\u0917",
+  "label": -1,
+  "prediction": -1
+ },
+ {
+  "text": "\u0915\u0943\u092a\u092f\u093e \u092e\u0926\u0926 \u0915\u0930\u0947\u0902",
+  "label": -1,
+  "prediction": -1
+ },
+ {
+  "text": "\u0bae\u0ba4\u0bc1\u0bb0\u0bc8",
+  "label": -1,
+  "prediction": -1
+ },
+ {
+  "text": "\u0baa\u0bc7\u0bb0\u0bc1\u0ba8\u0bcd\u0ba4\u0bc1 \u0ba8\u0bbf\u0bb1\u0bc1\u0ba4\u0bcd\u0ba4\u0bae\u0bcd",
+  "label": -1,
+  "prediction": -1
+ },
+ {
+  "text": "\u0b87\u0bb0\u0ba3\u0bcd\u0b9f\u0bc1 \u0baa\u0bc7\u0bb0\u0bcd",
+  "label": -1,
+  "prediction": -1
+ }
+]

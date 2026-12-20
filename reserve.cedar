@@ -4,7 +4,7 @@ permit (
     action == Action::"reserve",
     resource is Shelter
 ) when {
-    context.requestOpen &&
+    context.requestOpen && context.accepting &&
     context.places > 0 &&
     context.available >= context.places &&
     context.minutesOld >= 0 && context.minutesOld < 30 &&

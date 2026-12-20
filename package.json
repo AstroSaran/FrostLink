@@ -1,15 +1,20 @@
 {
   "name": "frostlink",
   "private": true,
-  "version": "0.1.0",
+  "version": "1.0.0",
   "engines": {
-    "node": ">=22.13"
+    "node": ">=24.0.0"
   },
   "scripts": {
-    "start": "node server.js",
+    "start": "node --use-system-ca desktop.js",
+    "refresh:board": "node --use-system-ca refresh-board.js && node build.js",
+    "start:private": "node --use-system-ca desktop.js --private-aws",
     "test": "node --test",
     "build": "node build.js",
-    "stage": "node cloud/stage.js"
+    "smoke:field": "node build.js --field-smoke",
+    "smoke": "node build.js --smoke",
+    "stage": "node cloud/stage.js",
+    "check:private": "node cloud/stage.js && node cloud/check-private.js"
   },
   "dependencies": {
     "@cedar-policy/cedar-wasm": "4.12.0",

@@ -3,7 +3,7 @@ const assert=require('node:assert/strict')
 const {createHash,randomUUID}=require('node:crypto')
 const {createHandler}=require('../cloud/handler')
 const {parseIntake}=require('../web/intake')
-function setup(ai){
+function setup(ai,speech){
  const records=new Map()
  const store={
   async read(id){return structuredClone(records.get(id))},
@@ -15,7 +15,7 @@ function setup(ai){
    return true
   }
  }
- const key=randomUUID(),h=createHandler(store,createHash('sha256').update(key).digest('hex'),ai)
+ const key=randomUUID(),h=createHandler(store,createHash('sha256').update(key).digest('hex'),ai,speech)
  return async (route,body,room='desk',token=key)=>{
   const [p,id]=route.split('?id=')
   const res=await h({requestContext:{http:{method:body?'POST':'GET'}},headers:{'x-demo-key':token,'x-demo-room':room},
@@ -33,6 +33,8 @@ test('Cloud gate, separate rooms and validated request fields',async()=>{
  assert.equal((await call('state')).data.requests.length,5)
  assert.equal((await call('matches?id=5')).data[0].allowed,true)
  assert.equal((await call('extract',{phrase:'two'})).status,403)
+ assert.equal((await call('interpret',{phrase:'two near laal quila'})).data.place,2)
+ assert.equal((await call('interpret',{phrase:''})).status,400)
 })
 test('Cloud conditional write retries re-evaluate eligibility on a competing reservation',async()=>{
  const call=setup()
@@ -68,4 +70,53 @@ test('English, Hindi, Tamil and ambiguous samples',()=>{
  assert.equal(parseIntake('Red Fort and Delhi Gate three people').place,'')
  assert.equal(parseIntake('Two people no wheelchair Old Delhi').accessible,false)
  assert.equal(parseIntake('one adult and two children at Red Fort').people,'')
+})
+
+test('Cloud speech requires opt-in, a valid clip and explicit review',async()=>{
+ const payload={language:'ta-IN',audio:Buffer.alloc(32000).toString('base64')}
+ assert.equal((await setup()('transcribe',payload)).status,403)
+ const call=setup(null,async(pcm,language)=>{
+  assert.equal(language,'ta-IN')
+  assert.equal(pcm.length,32000)
+  return '  Three people at Red Fort '
+ })
+ assert.equal((await call('state')).data.cloud.speech,true)
+ assert.equal((await call('transcribe',{...payload,audio:'AAAA'})).status,400)
+ assert.equal((await call('transcribe',{...payload,language:'fr-FR'})).status,400)
+ assert.equal((await call('transcribe',{...payload,audio:Buffer.alloc(257000).toString('base64')})).status,400)
+ assert.deepEqual((await call('transcribe',payload)).data,{text:'Three people at Red Fort'})
+ assert.equal((await call('state')).data.requests.length,4)
+})
+test('Two cloud dispatchers racing to use one crew get one assignment',async()=>{
+ const call=setup()
+ await call('state')
+ const assignments=[1,4].map(id=>({id,shelter:'252',version:0,revision:0}))
+ assert.equal((await call('batch',{assignments})).status,200)
+ const results=await Promise.all(assignments.map(({id})=>call('case',{id,action:'assign',version:1,crew:'River'})))
+ assert.deepEqual(results.map(x=>x.status).sort(),[200,409])
+ assert.equal((await call('state')).data.requests.filter(r=>r.crew==='River').length,1)
+ assert.ok((await call('transfer?id=1')).data.some(s=>s.allowed))
+})
+
+test('Lambda entry point fails closed outside an approved session before any SDK calls',async()=>{
+ const original=process.env.SESSION_ENDS_AT
+ try{
+  for(const x of ['0','invalid',String(Math.floor(Date.now()/1000)-1),String(Math.floor(Date.now()/1000)+172800)]){
+    process.env.SESSION_ENDS_AT=x
+    assert.equal((await require('../cloud/handler').handler({})).statusCode,403)
+  }
+ }finally{
+  if(original===undefined)delete process.env.SESSION_ENDS_AT
+  else process.env.SESSION_ENDS_AT=original
+ }
+})
+
+test('HTTP comparison requires a valid key even with spoofed direct invocation fields',async()=>{
+ const call=setup()
+ const body={phrase:'agra fort',internalIAM:true,op:'compare'}
+ assert.equal((await call('compare',body,'desk','wrong')).status,401)
+ const {data,status}=await call('compare',body)
+ assert.equal(status,200)
+ assert.equal(data.reviewOnly,true)
+ assert.equal(data.agree,false)
 })

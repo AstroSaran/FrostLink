@@ -1,0 +1,57 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Transform: AWS::Serverless-2016-10-31
+Description: FrostLink IAM-only desk. Direct synchronous Lambda invocation, no HTTP endpoint.
+Parameters:
+  EnableVerification:
+    Type: String
+    Default: 'false'
+    AllowedValues: ['false', 'true']
+    Description: Enable fixed synthetic test events for a private review.
+  SessionEndsAt:
+    Type: Number
+    Default: 0
+    MinValue: 0
+    Description: UTC Unix seconds. Set to at most one hour from now. Zero closes the desk.
+Resources:
+  DeskData:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      BillingMode: PAY_PER_REQUEST
+      OnDemandThroughput:
+        MaxReadRequestUnits: 10
+        MaxWriteRequestUnits: 10
+      AttributeDefinitions:
+        - AttributeName: pk
+          AttributeType: S
+      KeySchema:
+        - AttributeName: pk
+          KeyType: HASH
+      TimeToLiveSpecification:
+        AttributeName: expires
+        Enabled: true
+  Desk:
+    Type: AWS::Serverless::Function
+    Properties:
+      Runtime: nodejs24.x
+      Handler: cloud/private.handler
+      CodeUri: .stage/
+      MemorySize: 512
+      Timeout: 25
+      Environment:
+        Variables:
+          TABLE_NAME: !Ref DeskData
+          SESSION_ENDS_AT: !Ref SessionEndsAt
+          ENABLE_VERIFICATION: !Ref EnableVerification
+      Policies:
+        - Statement:
+            - Effect: Allow
+              Action: ['dynamodb:GetItem','dynamodb:PutItem']
+              Resource: !GetAtt DeskData.Arn
+  SessionLogs:
+    Type: AWS::Logs::LogGroup
+    Properties:
+      LogGroupName: !Sub '/aws/lambda/${Desk}'
+      RetentionInDays: 1
+Outputs:
+  InvokeFunction:
+    Value: !GetAtt Desk.Arn

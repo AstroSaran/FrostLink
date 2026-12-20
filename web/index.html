@@ -4,34 +4,107 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>FrostLink • Winter shelter dispatch</title>
 <link rel="icon" href="data:,"><link rel="stylesheet" href="/leaflet.css"><link rel="stylesheet" href="/style.css">
-<script src="/leaflet.js" defer></script><script src="/delhi.js" defer></script><script src="/planner.js" defer></script><script src="/intake.js" defer></script><script src="/app.js" defer></script>
+<script src="/leaflet.js" defer></script><script src="/delhi.js" defer></script><script src="/planner.js" defer></script><script src="/model.js" defer></script><script src="/recognize.js" defer></script><script src="/intake.js" defer></script><link rel="stylesheet" href="/portal.css"><link rel="stylesheet" href="/night.css"><link rel="stylesheet" href="/pulse.css"><script src="/pulse.js" defer></script><script src="/relief.js" defer></script><script src="/studio.js" defer></script><link rel="stylesheet" href="/advanced.css"><script src="/wards.js" defer></script><script src="/streets.js" defer></script><script src="/citymap.js" defer></script><script src="/advanced.js" defer></script><script src="/scene.js" defer></script><script src="/boundaries.js" defer></script><script src="/atlas.js" defer></script><script src="/board.js" defer></script><script src="/app.js" defer></script>
 </head>
-<body>
+<body class="portal">
+<div id="backdrop" aria-hidden="true"><video id="nightMovie" muted loop playsinline preload="metadata" poster="/delhi-night.jpg" src="/delhi-night.mp4"></video></div>
+<section id="front" aria-label="FrostLink home" hidden>
+ <div class="frontNav">
+  <a id="frontBrand" href="#home" aria-label="FrostLink home"><span>FrostLink</span></a>
+  <div class="frontLinks">
+   <a href="#shelters">Shelters</a><a href="#insights">Insights</a>
+   <button id="aboutReports">Data sources</button>
+  </div>
+  <div class="navEnd">
+   <button id="homeHelp" aria-label="Emergency and shelter help"><i data-i="calls"></i><span>Get help</span></button>
+   <button id="frontFind" aria-label="Search pages and shelters" title="Search (Ctrl + K)"><i data-i="search"></i></button>
+   <a class="deskEntry" href="#dispatch">Dispatch desk <i data-i="route"></i></a>
+  </div>
+ </div>
+ <div class="vista">
+  <div class="intro">
+   <a href="#advanced" class="regionalLaunch" id="openRegional"><i data-i="layers"></i> City maps <b>3 cities</b><i data-i="arrow"></i></a>
+   <div class="edition"><span></span>Winter shelter network</div>
+   <h1 tabindex="-1">Delhi<br><em id="dayTitle">after dark.</em></h1>
+   <div id="reportLine" aria-live="polite">
+    <div id="frontTotals"><span><b id="frontPeople">–</b><small>People recorded</small></span>
+     <span><b><span id="frontReceived">–</span><i>/</i><span id="frontSites">–</span></b><small>Sites reporting</small></span></div>
+    <button id="compareLine" title="Explain the change in occupancy"><span id="deltaText">Loading reports…</span><i data-i="forward"></i></button>
+   </div>
+   <div class="heroActions"><a href="#reports" id="exploreMap">Explore the map <i data-i="arrow"></i></a>
+    <button id="checkList"><i data-i="calls"></i> Call planner</button>
+   </div>
+  </div>
+  <div id="modelArea">
+   <div class="groundBar">
+    <label><i data-i="pin"></i><select id="districtPick" aria-label="Focus on a district"><option value="">All Delhi</option></select></label>
+    <label><i data-i="layers"></i><select id="metricPick" aria-label="Change map layer"><option value="all">Occupancy</option><option value="missing">Missing reports</option><option value="full">At capacity or over</option></select></label>
+   </div>
+   <div id="relief">
+    <canvas id="land" aria-hidden="true"></canvas>
+    <canvas id="lights" tabindex="0" aria-label="Delhi map" aria-describedby="mapInstructions"></canvas>
+    <button class="flag" hidden><span></span><b></b></button><button class="flag" hidden><span></span><b></b></button><button class="flag" hidden><span></span><b></b></button>
+    <div id="mapTip" hidden></div>
+    <div class="terrainTools"><button id="groundIn" title="Zoom in" aria-label="Zoom in on relief map"><i data-i="plus"></i></button><button id="groundOut" title="Zoom out" aria-label="Zoom out on relief map" disabled><i data-i="minus"></i></button><button id="groundHome" title="Reset angle and zoom" aria-label="Reset angle and zoom"><i data-i="reset"></i></button></div>
+   </div>
+   <div id="groundFoot"><div class="mapCode"><button data-layer="all"><i></i>Reported</button><button data-layer="missing"><i></i>Missing</button><button data-layer="full"><i></i>At or over capacity</button></div><button id="reliefHelp" aria-label="How to read the map"><i data-i="info"></i><span id="mapInstructions">Drag to rotate</span></button></div>
+  </div>
+ </div>
+ <div class="timePanel">
+  <div class="replay"><button id="flowPlay" aria-label="Play report week"><i data-i="play"></i></button>
+   <div><small id="frontDate">Reading reports</small><strong id="dateFocus">–</strong></div>
+  </div>
+  <div id="track" role="group" aria-label="Report day"></div>
+  <div id="slotToggle"><button data-slot="0"><i data-i="sun"></i>Day</button><button data-slot="1" aria-pressed="true"><i data-i="moon"></i>Night</button></div>
+ </div>
+ <div class="filmRow">
+  <span id="sourceHint">Historical reports · Confirm vacancies with staff</span>
+  <button id="frontTour"><i data-i="play"></i>Play tour</button>
+  <button id="cinema" aria-pressed="false"><i data-i="film"></i><span>Film view</span></button>
+  <button class="motionKey" id="frontMotion" aria-label="Pause background video"><i data-i="pause"></i></button>
+ </div>
+</section>
+<section id="advanced" aria-label="Advanced mode" hidden></section>
 <header><div class="shell bar">
-<a class="brand" href="#dispatch"><svg viewBox="0 0 42 42" width="37" height="37" aria-hidden="true"><defs><path id="branch" d="M21 3V21M15.5 7.5 21 13l5.5-5.5" stroke="currentColor" fill="none" stroke-width="3.1" stroke-linejoin="round" stroke-linecap="round"/></defs><use href="#branch"/><use href="#branch" transform="rotate(60 21 21)"/><use href="#branch" transform="rotate(120 21 21)"/><use href="#branch" transform="rotate(180 21 21)"/><use href="#branch" transform="rotate(240 21 21)"/><use href="#branch" transform="rotate(300 21 21)"/></svg>FrostLink</a>
-<nav><a href="#dispatch"><i data-i="grid"></i>Dispatch</a><a href="#shelters"><i data-i="house"></i>Shelters</a><a href="#activity"><i data-i="activity"></i>Activity</a></nav>
-<div class="end"><button class="demo" data-do="about"><span class="dot"></span>Demo mode</button><span class="avatar" title="Saran MP · Demo dispatcher">SM</span></div>
+<a class="brand" href="#dispatch" aria-label="FrostLink home"><svg viewBox="0 0 42 42" width="37" height="37" aria-hidden="true"><defs><path id="branch" d="M21 3V21M15.5 7.5 21 13l5.5-5.5" stroke="currentColor" fill="none" stroke-width="3.1" stroke-linejoin="round" stroke-linecap="round"/></defs><use href="#branch"/><use href="#branch" transform="rotate(60 21 21)"/><use href="#branch" transform="rotate(120 21 21)"/><use href="#branch" transform="rotate(180 21 21)"/><use href="#branch" transform="rotate(240 21 21)"/><use href="#branch" transform="rotate(300 21 21)"/></svg><span>FrostLink</span></a>
+<div class="sideLabel">WORKSPACE</div><nav aria-label="Workspace"><a id="monitorNav" href="#reports" hidden><i data-i="overview"></i>Overview</a><a href="#dispatch"><i data-i="route"></i>Dispatch</a><a href="#shelters"><i data-i="house"></i>Shelters</a><a href="#teams"><i data-i="people"></i>Teams</a><a href="#insights"><i data-i="trend"></i>Insights</a><a href="#activity"><i data-i="clock"></i>Activity</a></nav>
+<button id="quickFind" aria-label="Find a shelter or page" title="Search (Ctrl + K)"><i data-i="search"></i><span>Find anything</span><kbd>Ctrl K</kbd></button>
+<a id="regionalDesk" href="#advanced" aria-label="City maps" title="City maps" hidden><i data-i="layers"></i><span>City maps</span></a>
+<button id="helpDesk" aria-label="Emergency and shelter help" title="Get help" hidden><i data-i="calls"></i><span>Get help</span></button>
+<button id="deskCalls" hidden title="Call planner" aria-label="Call planner"><i data-i="calls"></i><span>Call planner</span></button>
+<button id="guide" hidden title="Play guided tour" aria-label="Play guided tour"><i data-i="play"></i><span>Play tour</span></button>
+<button class="motionKey" id="deskMotion" aria-label="Pause background video"><i data-i="pause"></i></button>
+<div class="end"><button class="demo" data-do="about"><span class="dot"></span>Demo shift</button><span class="avatar" title="Saran MP · Demo dispatcher">SM</span></div>
 </div></header>
 <main class="shell">
-<section class="heading"><div><h1 id="title">Dispatch overview</h1><div class="row subtle"><i data-i="pin"></i>Delhi, India<span class="sep"></span><span id="clock"></span></div></div>
-<div class="row buttons"><button data-do="test"><i data-i="play"></i>Conflict test</button><button class="primary" data-do="new"><i data-i="plus"></i>New request</button></div>
+<section class="heading"><div class="headingCopy"><h1 id="title">Dispatch desk</h1><div class="row subtle"><i data-i="pin"></i>Delhi, India<span class="sep"></span><span id="clock"></span><span id="reportStamp" hidden></span><span class="sep"></span><span id="sync" role="status">Connecting</span></div></div>
+<div class="row buttons"><button data-do="import" title="Import counts" aria-label="Import counts" class="report-only" hidden><i data-i="upload"></i><span>Import counts</span></button><button data-do="test" aria-label="Conflict test"><i data-i="play"></i>Conflict test</button><button class="primary" data-do="new"><i data-i="plus"></i>New request</button></div>
 </section>
-<div id="stats"></div>
+<div id="offline" role="alert" hidden><span id="offlineText"></span> <button data-do="refresh">Retry</button></div><div id="stats"><div class="skeleton">Loading shift</div></div><div id="alerts" role="status" hidden></div>
+<section id="shelters" class="panel" hidden></section>
+<section id="reports" hidden></section>
 <section class="workspace" id="dispatch">
 <div class="panel map-panel">
-<div class="row spread section-title"><h2>Shelter map</h2><div class="row"><select aria-label="Map status" id="filter"><option value="">All shelters</option><option>Available</option><option>Limited</option><option>Unverified</option><option>Full</option></select><button aria-label="Fit all shelters" title="Fit all shelters" data-do="fit" class="square"><i data-i="expand"></i></button></div></div>
+<div class="row spread section-title"><h2>Shelter map</h2><div class="row"><select aria-label="Map status" id="filter"><option value="">All shelters</option><option>Available</option><option>Limited</option><option>Unverified</option><option>Full</option><option>Paused</option></select><button aria-label="Fit all shelters" title="Fit all shelters" data-do="fit" class="square"><i data-i="expand"></i></button></div></div>
 <div id="map" aria-label="Interactive Delhi shelter map"></div>
-<div class="legend row"><span><b></b>Available</span><span><b></b>Limited</span><span><b></b>Full</span><span><b></b>Unverified</span><span><b></b>Request</span></div>
+<div id="pinNote" hidden></div><div class="legend row"><span><b></b>Available</span><span><b></b>Limited</span><span><b></b>Full</span><span><b></b>Unverified</span><span><b></b>Request</span><span><b class="paused-key"></b>Paused</span></div>
 </div>
 <div class="panel queue">
 <div class="row spread section-title"><h2>Request queue</h2><div class="row"><button data-do="plan" class="plan-button"><i data-i="activity"></i>Plan queue</button><button class="square" title="Refresh data" aria-label="Refresh data" data-do="refresh"><i data-i="refresh"></i></button></div></div>
 <div class="tabs" id="tabs"></div><div id="requests"></div>
 </div>
 </section>
-<section id="shelters" class="panel" hidden></section>
-<section id="activity" class="panel" hidden></section>
-<footer class="row spread"><span>Simulated availability · Approximate locations · No real bookings</span><button data-do="about" id="engine">Data &amp; policies</button></footer>
+<section id="teams" class="panel" hidden></section>
+<section id="insights" hidden><div id="networkStats" hidden></div><div id="shiftStats"></div></section><section id="activity" class="panel" hidden></section>
+<footer class="row spread"><span id="modeNote">Simulated availability · Approximate locations · No real bookings</span><button data-do="about" id="engine">Data &amp; policies</button></footer>
 </main>
+<aside id="tourDock" aria-label="Tour playback" hidden>
+ <button id="tourPrev" aria-label="Previous step"><i data-i="back"></i></button>
+ <button id="tourToggle" aria-label="Pause tour"><i data-i="pause"></i></button>
+ <button id="tourNext" aria-label="Next step"><i data-i="forward"></i></button>
+ <div id="tourCopy" role="status"></div><button aria-label="End tour" id="tourExit"><i data-i="close"></i></button>
+ <div id="tourProgress"></div>
+</aside>
 <dialog id="dialog" aria-labelledby="modalTitle"></dialog>
 <div id="toast" role="status" hidden></div>
 </body></html>

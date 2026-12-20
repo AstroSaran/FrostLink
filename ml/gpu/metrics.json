@@ -1,0 +1,332 @@
+{
+  "hardware": {
+    "device": "NVIDIA GeForce RTX 3050 6GB Laptop GPU",
+    "compute": "8.6",
+    "nvrtc": "12.9",
+    "cuda_driver_api": 12090
+  },
+  "kernels": 7208,
+  "source_sha256": "5def6c7b39d2423f5790de1d6372fd8fecf00b29ed878d2e6963f99b4f23fff5",
+  "feature_count": 1410,
+  "train_examples": 100,
+  "steps_per_fit": 300,
+  "learning_rate": 2.0,
+  "grid": [
+    {
+      "l2": 0.0005,
+      "thresholds": {
+        "minimum": 2.2,
+        "gap": 0.125
+      },
+      "validation": {
+        "n": 60,
+        "correct": 59,
+        "accuracy": 0.9833333333333333,
+        "macro_f1": 0.9875679875679876,
+        "incorrect_suggestions": 1,
+        "known_withheld": 0,
+        "unknown_rejected": 19,
+        "accepted": 41,
+        "accepted_correct": 40,
+        "cost": 4
+      },
+      "max_abs_weight_error": 7.924934595227029e-07,
+      "seconds": 0.06651,
+      "trace": [
+        {
+          "epoch": 0,
+          "cross_entropy": 2.3025851
+        },
+        {
+          "epoch": 1,
+          "cross_entropy": 2.2609164
+        },
+        {
+          "epoch": 10,
+          "cross_entropy": 1.9134792
+        },
+        {
+          "epoch": 50,
+          "cross_entropy": 0.9771345
+        },
+        {
+          "epoch": 100,
+          "cross_entropy": 0.5433773
+        },
+        {
+          "epoch": 300,
+          "cross_entropy": 0.1962974
+        }
+      ],
+      "array_bytes": 625240
+    },
+    {
+      "l2": 0.002,
+      "thresholds": {
+        "minimum": 1.65,
+        "gap": 0.1
+      },
+      "validation": {
+        "n": 60,
+        "correct": 59,
+        "accuracy": 0.9833333333333333,
+        "macro_f1": 0.9875679875679876,
+        "incorrect_suggestions": 1,
+        "known_withheld": 0,
+        "unknown_rejected": 19,
+        "accepted": 41,
+        "accepted_correct": 40,
+        "cost": 4
+      },
+      "max_abs_weight_error": 5.330019237081984e-07,
+      "seconds": 0.04466,
+      "trace": [
+        {
+          "epoch": 0,
+          "cross_entropy": 2.3025851
+        },
+        {
+          "epoch": 1,
+          "cross_entropy": 2.2609164
+        },
+        {
+          "epoch": 10,
+          "cross_entropy": 1.9184327
+        },
+        {
+          "epoch": 50,
+          "cross_entropy": 1.0386298
+        },
+        {
+          "epoch": 100,
+          "cross_entropy": 0.6560403
+        },
+        {
+          "epoch": 300,
+          "cross_entropy": 0.3887207
+        }
+      ],
+      "array_bytes": 625240
+    },
+    {
+      "l2": 0.01,
+      "thresholds": {
+        "minimum": 0.7,
+        "gap": 0.55
+      },
+      "validation": {
+        "n": 60,
+        "correct": 57,
+        "accuracy": 0.95,
+        "macro_f1": 0.9503674619953689,
+        "incorrect_suggestions": 0,
+        "known_withheld": 3,
+        "unknown_rejected": 20,
+        "accepted": 37,
+        "accepted_correct": 37,
+        "cost": 3
+      },
+      "max_abs_weight_error": 1.8580484795194252e-07,
+      "seconds": 0.07061,
+      "trace": [
+        {
+          "epoch": 0,
+          "cross_entropy": 2.3025851
+        },
+        {
+          "epoch": 1,
+          "cross_entropy": 2.2609164
+        },
+        {
+          "epoch": 10,
+          "cross_entropy": 1.9436544
+        },
+        {
+          "epoch": 50,
+          "cross_entropy": 1.321345
+        },
+        {
+          "epoch": 100,
+          "cross_entropy": 1.1549365
+        },
+        {
+          "epoch": 300,
+          "cross_entropy": 1.1099886
+        }
+      ],
+      "array_bytes": 625240
+    }
+  ],
+  "selected_index": 2,
+  "closed_set_cv": {
+    "scores": [
+      0.95,
+      0.7,
+      0.9,
+      0.8,
+      0.7
+    ],
+    "mean": 0.8099999999999999,
+    "std": 0.10198039027185571
+  },
+  "test": {
+    "n": 70,
+    "correct": 59,
+    "accuracy": 0.8428571428571429,
+    "macro_f1": 0.8547619047619047,
+    "incorrect_suggestions": 3,
+    "known_withheld": 8,
+    "unknown_rejected": 17,
+    "accepted": 45,
+    "accepted_correct": 42,
+    "cost": 20,
+    "matrix": [
+      [
+        17,
+        1,
+        0,
+        2,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        4,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        5,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        5,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        0,
+        0,
+        0,
+        4,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        5,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        2,
+        0,
+        0,
+        0,
+        0,
+        0,
+        3,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        4,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        5,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        5
+      ]
+    ]
+  },
+  "baseline_validation_cost": 4,
+  "beats_validation_cost": true,
+  "model_sha256": "46be7729297f6b876ada9388962d2263dfec25c582e1b4f22262bd31000c03f2"
+}

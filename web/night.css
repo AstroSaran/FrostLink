@@ -1,0 +1,151 @@
+/* A single fixed, silent film passes behind the cover and every workspace. */
+html{background:#05131e}
+body.portal{isolation:isolate;background:transparent;min-height:100dvh}
+#backdrop,#backdrop:after,#nightMovie{position:fixed;inset:0;height:100%;width:100%;pointer-events:none}
+#backdrop{background:#03121d;z-index:-2;overflow:hidden}
+#nightMovie{object-fit:cover;object-position:65% 50%}
+#backdrop:after{content:'';background:linear-gradient(110deg,#00111cd6,#03182696 60%,#06111b8a);transition:opacity .65s}
+.cover #backdrop:after{opacity:0}
+.portal.cover>header,.portal.cover>main{display:none}
+#front{isolation:isolate;position:relative;min-height:100vh;min-height:100svh;max-width:none;display:flex;flex-direction:column;justify-content:space-between;gap:32px;padding:0 clamp(32px,6vw,122px);color:#f6fcff;background:linear-gradient(90deg,#000c17b8 0%,#000f1e96 28%,#01142328 57%,transparent 78%),linear-gradient(0deg,#02111df5 0%,#02132010 28%,transparent 72%,#00091282)}
+#front a,#front button{font:inherit;font-weight:550;color:inherit;display:inline-flex;align-items:center;text-decoration:none;gap:10px;background:none;box-shadow:none;padding:0;border:0;transition:color .2s,background .2s,transform .24s,border-color .2s}
+.frontNav,.frontLinks,.heroActions,.frontFoot,.frontData{display:flex;align-items:center}
+.frontNav{min-height:clamp(76px,11vh,112px);gap:3.5vw;border-bottom:1px solid #defaff30}
+#front #frontBrand{font-size:clamp(24px,2vw,34px);letter-spacing:-1.25px;font-weight:680;gap:11px;margin-right:auto}
+#frontBrand svg{color:#83f3df;width:37px;height:37px;filter:drop-shadow(0 0 10px #3edcdf44)}
+.frontLinks{gap:clamp(20px,2.6vw,50px);font-size:15px}
+#front .frontLinks a:hover,#front .frontLinks button:hover,#front .frontData a:hover b{color:#80eddc}
+#front .deskEntry,#front #frontTour{border:1px solid #defaff63;border-radius:100px;padding:12px 21px;backdrop-filter:blur(14px);background:#071a2842}
+.deskEntry .icon{width:16px;height:16px}
+#front .intro{margin:2vh 0 0;width:fit-content;max-width:100%}
+.eyebrow{display:flex;gap:9px;align-items:center;color:#8decdc;font-weight:650;letter-spacing:2px;font-size:12px}
+.eyebrow .icon{width:17px;height:17px}
+#front h1{font:600 clamp(62px,min(6.2vw,11vh),118px)/1.03 'Segoe UI Variable Display','Segoe UI',Arial,sans-serif;letter-spacing:-.057em;margin:19px 0 0 -.045em;color:#fcffff}
+#front em{font:italic 400 1.035em/1.06 Georgia,'Times New Roman',serif;letter-spacing:-.061em;color:#a0f6e5}
+#front .intro p{font-size:clamp(16px,1.25vw,22px);font-weight:420;line-height:1.55;color:#d6e4ed;max-width:25em;margin:24px 0 30px;text-wrap:balance}
+.heroActions{gap:14px;flex-wrap:wrap}
+#front #exploreMap,#front #frontTour{padding:15px 24px;font-size:16px;border-radius:100px;gap:13px;min-height:54px}
+#front #exploreMap{background:#88f1d9;color:#062429;font-weight:650}
+#front #exploreMap:hover{background:#acffed;transform:translateY(-2px)}
+#exploreMap .icon{transition:transform .25s}
+#exploreMap:hover .icon{transform:translateX(4px)}
+#frontTour .icon{width:16px;height:16px;fill:#efffff}
+#front :is(#frontTour,.deskEntry,#frontMotion):hover{background:#ffffff2a;border-color:#f1fdff}
+.frontFoot{padding:clamp(20px,3.2vh,44px) 0;gap:32px;border-top:1px solid #c6ebe838}
+#front .frontData a{flex-direction:column;gap:5px;align-items:flex-start;padding:0 clamp(20px,3.5vw,72px);border-left:1px solid #c1edf539}
+#front .frontData a:first-child{padding-left:0;border:0}
+.frontData b{font-size:clamp(25px,2vw,38px);font-weight:590;letter-spacing:-.04em;line-height:1.14;transition:color .2s}
+.frontData span,.nightStamp span{color:#c1d6e2;font-size:13px}
+.nightStamp{margin-left:auto;text-align:right;display:grid;gap:5px}
+.nightStamp strong{font-weight:600}
+#front #frontMotion{width:45px;height:45px;flex-shrink:0;border:1px solid #defaff66;border-radius:50%;justify-content:center}
+.motionKey svg{width:18px;height:18px;stroke-width:2.7}
+#frontMotion{position:relative}
+.moving #frontMotion:after{content:'';position:absolute;inset:-2px;border:2px solid transparent;border-top-color:#8dffea;border-radius:50%;animation:spinCam 12s linear infinite}
+@keyframes spinCam{to{transform:rotate(1turn)}}
+@media(prefers-reduced-motion:no-preference){
+ .frontNav,.intro>*,.frontFoot{animation:riseIn .75s cubic-bezier(.2,.78,.23,1) backwards}
+ .intro .eyebrow{animation-delay:.09s}.intro h1{animation-delay:.18s}.intro p{animation-delay:.27s}.heroActions{animation-delay:.36s}.frontFoot{animation-delay:.43s}
+ @keyframes riseIn{from{opacity:0;transform:translateY(14px);filter:blur(3px)}}
+}
+.portal header{background:#061827de;backdrop-filter:blur(22px);border-color:#b9f8ff2b}
+.portal .heading h1,.portal .heading .subtle,.portal .heading .subtle .icon,.portal .repSource,.portal .repSource a,.portal main footer,.portal main footer button,.portal .shiftTitle{color:#f0f7fc;text-shadow:0 1px 4px #00182788}
+.portal .heading #sync{color:#89f6df}
+#deskMotion{background:none;border:none;color:#cbe2e7;box-shadow:none;font-size:12px;font-weight:500;margin:12px 0 10px;gap:10px}
+#deskMotion:hover{background:#d1ffff17;color:white}
+.portal nav a.active{background:#1a555d}
+.portal nav a.active .icon{color:#8bf3dc}
+.portal button.primary{background:#097465;border-color:#076c67;box-shadow:0 3px 10px #041c2440}
+.portal button.primary:hover{background:#075d53}
+.portal button.primary:disabled{background:#426863}
+.portal .heading .buttons .primary{background:#89efd9;border-color:#83f1df;color:#002526}
+.portal .atlas:not(.expanded),.portal .chartStack>.panel{border:1px solid #bcecef35;background:#061e30cd;color:white;box-shadow:0 14px 44px #00111e15;backdrop-filter:blur(17px)}
+.portal .chartStack>.panel{background:#061d2edb;--sub:#c4d4df}
+.portal .atlas .timeTrack{background:#112d42aa}
+.portal .repSource,.portal[data-page="shelters"] .repSource{color:#eafaff}
+.portal .repSource>span>b{background:#103a47;color:#a5f6df}
+.portal .repSource a{color:#a0f1e3}
+.portal .repSource span{color:#e0ebf7}
+.portal #repValue strong,.portal #repGauge strong,.portal #repCounts b,.portal .chartStack h2{color:#f3fbff}
+.portal #repValue span,.portal #repCounts button span,.portal #repCompare{color:#c4dbe4}
+.portal #repGauge circle:first-child{stroke:#244257}
+.portal #repGauge circle+circle{stroke:#62e0bf}
+.portal #repCounts button{border-color:#ffffff24}
+.portal #repCounts button:hover span,.portal #repCounts button[aria-pressed=true] span,.portal #repBars .chartHits [aria-pressed=true] span{color:#84f7dc}
+.portal #repCompare b{color:#a4f2e5;background:#1d464f}
+.portal .trendPlot .trendLine,.portal .trendPlot circle{stroke:#77ebde}
+.portal .trendPlot circle{fill:#092637}
+.portal .trendPlot circle.chosen{fill:#9bfae8;stroke:#e6ffff}
+.portal .trendPlot stop{stop-color:#42dcca}
+.portal .mode{background:#17374c}
+.portal .mode button{color:#bcd9e1}
+.portal .mode [aria-pressed=true]{color:#0e3437;background:#8ef1dd}
+.portal main :is(.directory,.map-panel,.queue,.historyGrid,.analysis-grid .panel),.portal #teams,.portal #activity,.portal #shelters,.portal #stats{background:#f6fbffed;backdrop-filter:blur(16px);border-color:#ffffff9c}
+.portal :focus-visible{outline-color:#3975d8}
+#front :focus-visible{outline:3px solid #b5fffe;outline-offset:5px}
+@media(max-width:1240px){#deskMotion{padding:8px;align-self:center}#deskMotion span{display:none}}
+@media(max-width:1050px){
+ #deskMotion{margin:0;padding:6px;min-width:30px}
+ .nightStamp span{display:block;max-width:215px}
+ .frontFoot{gap:18px}
+}
+@media(max-width:900px){
+ .frontLinks{display:none}
+ #front h1{font-size:clamp(54px,7.6vw,68px)}
+ #front .intro p{max-width:22em}
+ #front{background:linear-gradient(90deg,#011120ed,#0111207a 56%,#01112015),linear-gradient(0deg,#041522eb,transparent 65%)}
+ #front .frontData a{padding:0 17px}
+}
+@media(max-width:740px){
+ #front{padding:0 6.2vw;gap:13px;min-height:100dvh;background:linear-gradient(0deg,#02101cfa 0%,#00101dbd 36%,#0519254a 77%,#010d19a6 99%),linear-gradient(90deg,#04151b66,transparent)}
+ #nightMovie{object-position:70% center}
+ .frontNav{min-height:76px}
+ #front .deskEntry{font-size:13px;padding:9px 13px}
+ #front #frontBrand{font-size:22px;gap:5px}
+ #frontBrand svg{width:27px;height:27px}
+ #front .intro{margin-top:clamp(65px,18vh,230px);margin-bottom:14px}
+ .eyebrow{font-size:10px;letter-spacing:1.5px}
+ #front h1{font-size:clamp(38px,12.1vw,66px);margin-top:14px}
+ #front .intro p{font-size:15px;max-width:365px;margin:18px 0 24px;text-wrap:pretty}
+ .heroActions{gap:10px}
+ #front #exploreMap,#front #frontTour{min-height:46px;font-size:14px;padding:12px 17px;gap:8px}
+ .frontFoot{padding:18px 0 24px;display:grid;grid-template-columns:1fr auto;gap:16px 0}
+ .frontData{grid-column:1/-1;justify-content:space-between}
+ #front .frontData a{padding:0 0 0 4vw}
+ #front .frontData a:first-child{padding:0}
+ .frontData span{font-size:clamp(10px,2.86vw,13px)}
+ .frontData b{font-size:22px}
+ .nightStamp{margin:0;text-align:left;gap:2px;font-size:12px}
+ .nightStamp span{max-width:none;font-size:11px}
+ #front #frontMotion{width:38px;height:38px}
+}
+@media(max-height:660px){#front .intro{margin-top:0}#front h1{font-size:min(10.6vw,58px)}.frontNav{min-height:62px}.frontFoot{padding:15px 0}#front .intro p{margin:13px 0 18px}}
+@media(max-width:380px){#front #exploreMap,#front #frontTour{font-size:13px;padding:10px 11px}#front .deskEntry{font-size:12px}#front .deskEntry svg{display:none}}
+/* Keep actions in flow when the title needs a second row. */
+.portal .heading .buttons button:not(.primary){color:#173142}
+.portal .heading .buttons button:not(.primary) .icon{color:#173142}
+.portal main.locked #reports{display:none}
+@media(max-width:740px){
+ .portal .heading{display:flex;flex-direction:column;align-items:stretch;gap:12px}
+ .portal .headingCopy{flex:0 0 auto}
+ .portal .heading .buttons{position:static;width:100%;display:flex;gap:9px}
+ .portal .heading .buttons button{flex:1 1 auto;width:auto;justify-content:center;min-height:38px}
+ .portal .heading .buttons .report-only span{display:inline}
+ .portal .heading .subtle{flex-wrap:wrap;row-gap:4px}
+ .portal .heading h1{margin:0 0 6px}
+ .portal .bar .brand{font-size:19px;gap:4px;margin:0}
+ .portal .bar .brand svg{height:25px;width:25px}
+ .portal .bar{gap:6px}
+ .portal .bar .end{margin:0}
+ .portal .bar .demo{font-size:11px;padding:6px 7px}
+ .portal .bar button#deskMotion{width:32px;height:34px}
+}
+@media(max-width:420px){
+ .portal .bar .brand span{display:none}
+ .portal .bar .brand svg{height:32px;width:32px}
+ .portal .bar .demo{max-width:113px;white-space:normal;overflow-wrap:anywhere}
+}
+@media(max-width:350px){
+ .portal .bar nav a{padding:6px 4px;font-size:11px}
+ .portal .heading .subtle{font-size:10px}
+}
