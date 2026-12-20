@@ -1,0 +1,60 @@
+name: Verify FrostLink source
+on:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  verify:
+    if: github.event.repository.private == false
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - name: Install dependencies and render the silent background
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends ffmpeg
+          npm ci --ignore-scripts --no-audit --no-fund
+          node qa/rain.cjs ffmpeg web/delhi-night.jpg web/delhi-night.mp4
+          node build.js
+      - name: Exercise Cedar and the private handler with a local database substitute
+        run: npm run check:private
+      - name: Run the Node suite
+        run: node --test --test-concurrency=2
+      - name: Run the portable workflow checks in Chrome
+        run: |
+          npm install --prefix "$RUNNER_TEMP/qa" --ignore-scripts --no-audit --no-fund playwright-core@1.55.0
+          export NODE_PATH="$RUNNER_TEMP/qa/node_modules"
+          export CHROME_PATH="$(command -v google-chrome)"
+          node <<'NODE'
+          const {chromium} = require('playwright-core')
+          const {execFileSync} = require('node:child_process')
+          const {pathToFileURL} = require('node:url')
+          async function run(){
+            const browser=await chromium.launch({executablePath:process.env.CHROME_PATH,headless:true})
+            try{
+              for(const kind of ['--field-smoke','--smoke']){
+                execFileSync(process.execPath,['build.js',kind])
+                for(const width of [390,1440]){
+                  const page=await browser.newPage({viewport:{width,height:900}})
+                  const errors=[]
+                  page.on('pageerror',e=>errors.push(e.message))
+                  await page.goto(pathToFileURL('FrostLink-QA.html').href)
+                  await page.waitForFunction(()=>/^(PASS|FAIL)/.test(document.title),null,{timeout:75000})
+                  const result=await page.title()
+                  console.log(kind,width,result)
+                  if(!result.startsWith('PASS')||errors.length)throw Error((await page.locator('body > div').first().innerText()).slice(0,650)+' '+errors.join(' / '))
+                  await page.close()
+                }
+              }
+            }finally{await browser.close()}
+          }
+          run().catch(e=>{console.error(e);process.exitCode=1})
+          NODE
